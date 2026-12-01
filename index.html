@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPOG - Portal Intranet & IPOG Arch.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow & Barlow Condensed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ipog: {
+              red: '#8A212E',
+              redDark: '#8A212E',
+              wine: '#481A1F',
+              blue: '#113A78',
+              blueDark: '#0C1A36',
+              green: '#05A48C',
+              greenDark: '#036E5E',
+              grayBg: '#F4F5F7',
+              grayText: '#1E293B',
+              paper: '#F8F9FB'
+            }
+          },
+          fontFamily: {
+            sans: ['Barlow', 'Arial', 'sans-serif'],
+            display: ['Barlow Condensed', 'Arial Narrow', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       IDENTIDADE VISUAL OFICIAL IPOG + CORES DAS MACROÁREAS
+       ========================================================================== */
+    :root {
+      --ipog-red: #8A212E;
+      --ipog-red-dark: #8A212E;
+      --ipog-gray: #7F7F7F;
+      --ipog-white: #FFFFFF;
+
+      /* Cores das Macroáreas */
+      --macro-saude: #05A48C;
+      --macro-saude-dark: #036E5E;
+      --macro-engenharia: #113A78;
+      --macro-gestao: #F3AD39;
+      --macro-gestao-text: #6B4705;
+      --macro-tecnologia: #0C1A36;
+      --macro-direito: #8A212E;
+
+      /* Cor Dinâmica do Curso/Área Ativa */
+      --active-accent: #8A212E;
+      --active-accent-contrast: #FFFFFF;
+      --active-accent-soft: linear-gradient(180deg, #F9FAFB 0%, #F1F5F9 100%);
+      --active-accent-border: #CBD5E1;
+
+      --bg-app: #F4F5F7;
+      --bg-sidebar: #FFFFFF;
+      --text-main: #1E293B;
+      --text-muted: #525866;
+      --border-light: #E2E5EC;
+
+      --font-body: "Barlow", Arial, sans-serif;
+      --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .sp-header-bg {
+      background-color: #8A212E;
+    }
+
+    .ipog-banner-gradient {
+      background: linear-gradient(135deg, #481A1F 0%, #8A212E 100%);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+
+    .material-icons {
+      vertical-align: middle;
+      font-size: 20px;
+    }
+
+    .menu-active {
+      background-color: rgba(138, 33, 46, 0.08);
+      border-left: 3px solid #8A212E;
+      color: #8A212E;
+      font-weight: 700;
+    }
+
+    .menu-active .material-icons {
+      color: #8A212E;
+    }
+
+    /* ==========================================================================
+       ESTILOS DA LÓGICA SISTÊMICA DO CIP INTEGRADA AO IPOG ARCH.
+       ========================================================================== */
+    .cip-search-hero {
+      background: var(--ipog-white);
+      border-radius: 14px;
+      padding: 28px 32px;
+      border: 1px solid var(--border-light);
+      border-top: 5px solid #8A212E;
+      box-shadow: 0 4px 16px rgba(12, 26, 54, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cip-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #8A212E;
+      margin-bottom: 4px;
+    }
+
+    .cip-kicker .material-icons { font-size: 18px; }
+
+    .cip-search-hero h2 {
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 700;
+      color: var(--macro-tecnologia);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .hero-intro-text {
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .btn-insumos-base {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F8F9FB;
+      border: 1px solid #CBD5E1;
+      color: #8A212E;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-insumos-base:hover {
+      background: rgba(138, 33, 46, 0.08);
+      border-color: #8A212E;
+    }
+
+    .btn-insumos-base .material-icons {
+      font-size: 21px;
+      color: #8A212E;
+    }
+
+    .step-card-highlight {
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: all 0.2s ease;
+    }
+
+    .step-1-card {
+      background: linear-gradient(180deg, #F6F8FB 0%, #EEF2F7 100%);
+      border: 1px solid #DCE3EC;
+      border-left: 5px solid #8A212E;
+    }
+
+    .step-2-card {
+      display: none;
+      background: linear-gradient(180deg, #F8F9FC 0%, #F1F4F9 100%);
+      border: 1px solid #D8E0EA;
+      border-left: 5px solid var(--active-accent);
+    }
+
+    .step-2-card.visible {
+      display: block;
+      animation: slideUp 0.24s ease;
+    }
+
+    .step-3-card {
+      display: none;
+      background: var(--active-accent-soft);
+      border: 1px solid var(--active-accent-border);
+      border-left: 6px solid var(--active-accent);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .step-3-card.visible {
+      display: block;
+      animation: slideUp 0.24s ease;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--macro-tecnologia);
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      background: #8A212E;
+      color: var(--ipog-white);
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+    }
+
+    .step-2-card .step-badge {
+      background: var(--macro-tecnologia);
+    }
+
+    .step-3-card .step-badge {
+      background: var(--active-accent);
+      color: var(--active-accent-contrast);
+    }
+
+    .area-search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 6px 8px 6px 14px;
+      background: var(--ipog-white);
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .area-search-row .material-icons {
+      color: var(--ipog-gray);
+      font-size: 22px;
+    }
+
+    .area-search-row input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-main);
+      padding: 7px 0;
+    }
+
+    .btn-step-confirm {
+      background: #8A212E;
+      color: var(--ipog-white);
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 18px;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-step-confirm:hover {
+      filter: brightness(0.92);
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .area-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #D5DAE2;
+      border-left-width: 5px;
+      background: var(--ipog-white);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      transition: all 0.16s ease;
+    }
+
+    .area-btn[data-macro="gestao"] { border-left-color: var(--macro-gestao); }
+    .area-btn[data-macro="saude"] { border-left-color: var(--macro-saude); }
+    .area-btn[data-macro="tecnologia"] { border-left-color: var(--macro-tecnologia); }
+    .area-btn[data-macro="engenharia"] { border-left-color: var(--macro-engenharia); }
+    .area-btn[data-macro="direito"] { border-left-color: #8A212E; }
+    .area-btn[data-macro="comunicacao"] { border-left-color: #8A212E; }
+
+    .area-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    .area-btn.no-content {
+      background: #FAFAFB;
+      color: var(--ipog-gray);
+    }
+
+    .area-btn.active[data-macro="gestao"] {
+      background: var(--macro-gestao);
+      border-color: var(--macro-gestao);
+      color: #1E293B;
+      box-shadow: 0 4px 12px rgba(243, 173, 57, 0.35);
+    }
+
+    .area-btn.active[data-macro="saude"] {
+      background: var(--macro-saude);
+      border-color: var(--macro-saude);
+      color: var(--ipog-white);
+      box-shadow: 0 4px 12px rgba(5, 164, 140, 0.32);
+    }
+
+    .area-btn.active[data-macro="tecnologia"] {
+      background: var(--macro-tecnologia);
+      border-color: var(--macro-tecnologia);
+      color: var(--ipog-white);
+      box-shadow: 0 4px 12px rgba(12, 26, 54, 0.28);
+    }
+
+    .area-btn.active[data-macro="engenharia"] {
+      background: var(--macro-engenharia);
+      border-color: var(--macro-engenharia);
+      color: var(--ipog-white);
+    }
+
+    .area-btn.active[data-macro="direito"],
+    .area-btn.active[data-macro="comunicacao"] {
+      background: #8A212E;
+      border-color: #8A212E;
+      color: var(--ipog-white);
+    }
+
+    .area-status-tag {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .area-btn[data-macro="gestao"] .area-status-tag.ready {
+      background: #FEF3C7;
+      color: #78350F;
+    }
+    .area-btn.active[data-macro="gestao"] .area-status-tag.ready {
+      background: rgba(30, 41, 59, 0.14);
+      color: #1E293B;
+    }
+
+    .area-btn[data-macro="saude"] .area-status-tag.ready {
+      background: #E3F5F2;
+      color: #036E5E;
+    }
+    .area-btn.active[data-macro="saude"] .area-status-tag.ready {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .area-btn[data-macro="tecnologia"] .area-status-tag.ready {
+      background: #E2E8F0;
+      color: #0C1A36;
+    }
+    .area-btn.active[data-macro="tecnologia"] .area-status-tag.ready {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .area-status-tag.empty {
+      background: #ECEEF2;
+      color: var(--ipog-gray);
+    }
+
+    .area-btn.active .area-status-tag.empty {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .empty-area-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--ipog-white);
+      border: 1px dashed var(--ipog-gray);
+      color: var(--text-muted);
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+    }
+
+    .empty-area-banner.visible {
+      display: flex;
+      animation: slideUp 0.2s ease;
+    }
+
+    .empty-area-banner .material-icons {
+      font-size: 28px;
+      color: var(--ipog-gray);
+    }
+
+    .course-search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--active-accent);
+      border-radius: 9px;
+      padding: 6px 8px 6px 14px;
+      background: var(--ipog-white);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .course-search-box .material-icons {
+      color: var(--ipog-gray);
+      font-size: 22px;
+    }
+
+    .course-search-box input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-main);
+      padding: 8px 0;
+    }
+
+    .btn-course-confirm {
+      background: var(--active-accent);
+      color: var(--active-accent-contrast);
+      border: 0;
+      border-radius: 7px;
+      padding: 9px 18px;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-course-confirm:hover {
+      filter: brightness(0.92);
+    }
+
+    .course-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .course-select-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--active-accent-border);
+      border-left: 6px solid var(--active-accent);
+      background: var(--ipog-white);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .course-select-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    .course-select-info strong {
+      display: block;
+      font-size: 16.5px;
+      color: var(--text-main);
+    }
+
+    .course-select-info span {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .course-select-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--active-accent);
+      color: var(--active-accent-contrast);
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .active-context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--active-accent);
+      color: var(--active-accent-contrast);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .search-bar-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid var(--active-accent);
+      border-radius: 10px;
+      padding: 7px 9px 7px 16px;
+      background: var(--ipog-white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .search-bar-wrapper .material-icons {
+      color: var(--ipog-gray);
+      font-size: 25px;
+    }
+
+    .search-bar-wrapper input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text-main);
+      padding: 10px 0;
+    }
+
+    .btn-search-submit {
+      background: var(--active-accent);
+      color: var(--active-accent-contrast);
+      border: 0;
+      border-radius: 7px;
+      padding: 12px 24px;
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-search-submit:hover { filter: brightness(0.92); }
+
+    .quick-suggestions-box {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-suggestions-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .quick-suggestion-chip {
+      background: var(--ipog-white);
+      border: 1px solid var(--active-accent-border);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .quick-suggestion-chip:hover {
+      background: var(--active-accent);
+      color: var(--active-accent-contrast);
+      border-color: var(--active-accent);
+    }
+
+    .guide-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .guide-note .material-icons {
+      font-size: 19px;
+      color: var(--ipog-gray);
+      flex-shrink: 0;
+    }
+
+    /* Card de Resposta Mediada */
+    .result-card {
+      background: var(--ipog-white);
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      border-left: 7px solid var(--active-accent);
+      padding: 26px 30px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .result-card.visible {
+      display: block;
+      animation: slideUp 0.22s ease;
+    }
+
+    .result-card.not-found {
+      border-left-color: #8A212E;
+      background: #FFFDFD;
+    }
+
+    .result-card.already-sent {
+      border-left-color: #D97706;
+      background: #FFFDF5;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--active-accent);
+      color: var(--active-accent-contrast);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 5px;
+    }
+
+    .result-badge.warn {
+      background: #8A212E;
+      color: var(--ipog-white);
+    }
+
+    .result-badge.duplicate {
+      background: #D97706;
+      color: var(--ipog-white);
+    }
+
+    .result-badge .material-icons { font-size: 17px; }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #8A212E;
+      color: var(--ipog-white);
+      border: 0;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { filter: brightness(0.92); }
+    .btn-copy .material-icons { font-size: 18px; }
+
+    .result-title {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .result-speech {
+      background: #F8F9FB;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 18px 22px;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .result-speech ul { margin: 10px 0 0 22px; list-style-type: disc; }
+    .result-speech li { margin-bottom: 8px; }
+
+    .result-footer {
+      font-size: 14px;
+      color: var(--ipog-gray);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Grid Inferior CIP */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .info-panel {
+      background: var(--ipog-white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 22px 26px;
+      box-shadow: 0 2px 10px rgba(12, 26, 54, 0.03);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .panel-header .material-icons {
+      font-size: 22px;
+      color: #8A212E;
+    }
+
+    .panel-header.neutral-header .material-icons {
+      color: #475569;
+    }
+
+    .panel-header h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+    }
+
+    .course-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .course-tab-btn {
+      background: #F4F5F7;
+      border: 1px solid #D5DAE2;
+      color: #334155;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .course-tab-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .course-tab-btn.active {
+      background: #334155;
+      border-color: #334155;
+      color: #FFFFFF;
+    }
+
+    .ranking-group { display: none; }
+    .ranking-group.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .ranking-course-subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: block;
+      background: #F8FAFC;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+    }
+
+    .ranking-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ranking-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ranking-item:hover {
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+    }
+
+    .rank-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .rank-text {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .rank-arrow {
+      font-size: 19px;
+      color: #64748B;
+    }
+
+    .updates-intro {
+      font-size: 15px;
+      color: var(--ipog-gray);
+      margin-bottom: 14px;
+    }
+
+    .updates-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .update-course-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: #FAFAFB;
+      border: 1px solid var(--border-light);
+      border-left-width: 5px;
+    }
+
+    .update-course-item.gestao { border-left-color: var(--macro-gestao); }
+    .update-course-item.saude { border-left-color: var(--macro-saude); }
+    .update-course-item.tecnologia { border-left-color: var(--macro-tecnologia); }
+
+    .update-course-item .material-icons { font-size: 22px; margin-top: 2px; }
+    .update-course-item.gestao .material-icons { color: #B45309; }
+    .update-course-item.saude .material-icons { color: var(--macro-saude); }
+    .update-course-item.tecnologia .material-icons { color: var(--macro-tecnologia); }
+
+    .update-course-item strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .update-course-item span {
+      font-size: 14px;
+      color: var(--ipog-gray);
+      display: block;
+    }
+
+    .evaluation-panel {
+      background: var(--ipog-white);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid #8A212E;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 10px rgba(12, 26, 54, 0.04);
+    }
+
+    .evaluation-desc {
+      font-size: 16px;
+      color: var(--ipog-gray);
+      margin-bottom: 16px;
+    }
+
+    .iframe-container {
+      display: flex;
+      justify-content: center;
+      background: #F8F9FB;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    /* Modal Único com os Insumos Base */
+    dialog {
+      width: min(760px, calc(100% - 32px));
+      border: 0;
+      border-radius: 14px;
+      padding: 28px 32px;
+      color: var(--text-main);
+      box-shadow: 0 20px 40px rgba(12, 26, 54, 0.25);
+    }
+
+    dialog::backdrop {
+      background: rgba(12, 26, 54, 0.65);
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .dialog-header h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #8A212E;
+      text-transform: uppercase;
+    }
+
+    .btn-close-dialog {
+      background: none;
+      border: 0;
+      color: var(--ipog-gray);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .insumos-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .insumo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      background: #FAFAFB;
+    }
+
+    .insumo-item .material-icons {
+      font-size: 25px;
+      color: #8A212E;
+    }
+
+    .insumo-item strong {
+      display: block;
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .insumo-item small {
+      font-size: 14.5px;
+      color: var(--ipog-gray);
+      line-height: 1.45;
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .areas-grid { grid-template-columns: 1fr; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .insumos-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA DE ALTERNÂNCIA DE PÁGINAS -->
+  <div class="bg-ipog-blueDark text-white px-6 py-2.5 flex items-center justify-between text-sm md:text-base shadow-md z-50 sticky top-0">
+    <div class="flex items-center space-x-2">
+      <span class="font-display font-bold tracking-wider text-gray-200 text-base md:text-lg">IPOG ECOSSISTEMA</span>
+    </div>
+    <div class="flex items-center space-x-2.5">
+      <button id="btnView1" onclick="switchPage('intranet')" class="px-4 py-1.5 rounded-md font-semibold transition flex items-center space-x-2 bg-[#8A212E] text-white shadow text-sm md:text-base">
+        <span class="material-icons">web</span>
+        <span>Portal Intranet IPOG</span>
+      </button>
+      <button id="btnView2" onclick="switchPage('arch')" class="px-4 py-1.5 rounded-md font-semibold transition flex items-center space-x-2 bg-ipog-blueDark/80 hover:bg-ipog-blue text-gray-200 hover:text-white border border-gray-500 text-sm md:text-base">
+        <span class="material-icons">account_tree</span>
+        <span>IPOG Arch. | Centro Integrado de Inteligência</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO GLOBAL DO NAVEGADOR IPOG (#8A212E) -->
+  <header class="sp-header-bg text-white h-[58px] px-6 flex items-center justify-between text-base shadow-sm z-40">
+    <div class="flex items-center space-x-4">
+      <button class="hover:bg-white/10 p-1.5 rounded transition" title="Menu de Ferramentas">
+        <span class="material-icons" style="font-size: 24px;">apps</span>
+      </button>
+      <div class="flex items-center space-x-3.5 cursor-pointer" onclick="switchPage('intranet')">
+        <span class="font-display font-bold text-[27px] tracking-wider text-white leading-none">IPOG</span>
+        <span class="w-px h-5 bg-white/35"></span>
+        <span class="font-semibold text-[16.5px] text-white">IPOG Arch. | Centro Integrado de Inteligência</span>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-3">
+      <button class="hover:bg-white/10 p-1.5 rounded-full text-gray-100"><span class="material-icons">settings</span></button>
+      <button class="hover:bg-white/10 p-1.5 rounded-full text-gray-100"><span class="material-icons">help_outline</span></button>
+      <div class="w-9 h-9 rounded-full bg-ipog-blueDark border-2 border-white/60 text-white flex items-center justify-center font-bold text-[13px] shadow">
+        EO
+      </div>
+    </div>
+  </header>
+
+  <!-- ESTRUTURA PRINCIPAL COM CONTAINER LATERAL E CONTEÚDO -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- ========================================================================= -->
+    <!-- PÁGINA 1: PORTAL INTRANET IPOG                                             -->
+    <!-- ========================================================================= -->
+    <div id="pageIntranet" class="flex-1 flex w-full">
+      
+      <!-- MENU LATERAL DA INTRANET DA PÁGINA 1 (SISTEMAS CORPORATIVOS) -->
+      <aside class="w-64 bg-white border-r border-gray-200 flex flex-col justify-between py-5 select-none shrink-0 text-base">
+        <div class="space-y-4">
+          <div class="px-5 pb-3 border-b border-gray-100">
+            <span class="font-display text-[13.5px] font-bold text-[#7F7F7F] uppercase tracking-wider block">Acesso Rápido</span>
+            <span class="text-base text-ipog-blueDark font-bold">Sistemas Corporativos</span>
+          </div>
+
+          <nav class="space-y-1.5 px-3">
+            <a href="#" class="flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[#1E293B] hover:bg-[#8A212E]/10 hover:text-[#8A212E] font-medium text-[15.5px] transition">
+              <span class="material-icons text-[#8A212E]">school</span>
+              <span>SEI - Plataforma Educacional</span>
+            </a>
+
+            <a href="#" class="flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[#1E293B] hover:bg-[#8A212E]/10 hover:text-[#8A212E] font-medium text-[15.5px] transition">
+              <span class="material-icons text-ipog-blue">add_box</span>
+              <span>IPOG+</span>
+            </a>
+
+            <a href="#" class="flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[#1E293B] hover:bg-[#8A212E]/10 hover:text-[#8A212E] font-medium text-[15.5px] transition">
+              <span class="material-icons text-ipog-greenDark">explore</span>
+              <span>IPOG Way</span>
+            </a>
+
+            <a href="#" class="flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[#1E293B] hover:bg-[#8A212E]/10 hover:text-[#8A212E] font-medium text-[15.5px] transition">
+              <span class="material-icons text-purple-700">insights</span>
+              <span>Scopi - Gestão de Indicadores</span>
+            </a>
+
+            <a href="#" class="flex items-center space-x-2.5 px-3 py-2.5 rounded-lg text-[#1E293B] hover:bg-[#8A212E]/10 hover:text-[#8A212E] font-medium text-[15.5px] transition">
+              <span class="material-icons text-amber-600">badge</span>
+              <span>Meu RH</span>
+            </a>
+
+            <div class="pt-4">
+              <button onclick="switchPage('arch')" class="w-full flex items-center space-x-2.5 p-3 rounded-lg bg-[#8A212E] text-white font-bold shadow-sm hover:brightness-95 transition text-left text-[15.5px]">
+                <span class="material-icons">hub</span>
+                <span>Acessar IPOG Arch.</span>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL DA PÁGINA 1 -->
+      <main class="flex-1 overflow-y-auto custom-scrollbar flex flex-col">
+        <!-- MENU SUPERIOR DA INTRANET -->
+        <nav class="bg-white border-b border-gray-200 px-6 py-3 shadow-sm sticky top-0 z-30">
+          <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center space-x-6 text-[15px] font-semibold text-[#1E293B] flex-wrap gap-y-2">
+              <a href="#" class="text-[#8A212E] font-bold border-b-2 border-[#8A212E] pb-1">Página inicial</a>
+              <a href="#" class="hover:text-[#8A212E] transition">Departamentos</a>
+              <a href="#" class="hover:text-[#8A212E] transition">Atendimento (GLPI)</a>
+              <a href="#" class="hover:text-[#8A212E] transition">Intranet de Processos</a>
+              <a href="#" class="hover:text-[#8A212E] transition">Sistemas</a>
+              <a href="#" class="hover:text-[#8A212E] transition">Gestão ágil</a>
+            </div>
+
+            <button onclick="switchPage('arch')" class="bg-ipog-blueDark hover:bg-ipog-blue text-white text-[15px] font-bold px-4 py-2 rounded-lg flex items-center space-x-2 shadow-sm">
+              <span class="material-icons">account_tree</span>
+              <span>IPOG Arch.</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- AREA DE CONTEÚDO: BANNER E NOTÍCIAS -->
+        <div class="p-7 max-w-7xl mx-auto w-full space-y-7">
+          
+          <!-- BANNER INSTITUCIONAL DO IPOG WAY -->
+          <div class="ipog-banner-gradient rounded-2xl text-white p-8 md:p-10 shadow-lg relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none select-none">
+              <span class="text-[190px] font-black leading-none tracking-tighter">IPOG</span>
+            </div>
+
+            <div class="relative z-10 space-y-4">
+              <div class="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-sm font-semibold tracking-wider uppercase">
+                <span class="material-icons">auto_awesome</span>
+                <span>Bem-vindo à Intranet do IPOG</span>
+              </div>
+
+              <h1 class="font-display text-3xl md:text-4xl font-bold tracking-tight max-w-3xl leading-tight">
+                PROPÓSITO: DESENVOLVER PESSOAS E NEGÓCIOS PARA IMPACTAR POSITIVAMENTE A SOCIEDADE
+              </h1>
+
+              <div class="border-l-4 border-white/80 pl-4 py-1 text-base md:text-lg text-gray-100 max-w-2xl font-normal">
+                <b>VISÃO:</b> Ser um ecossistema de soluções que transforma a vida de 1 milhão de pessoas até 2035.
+              </div>
+            </div>
+
+            <!-- VALORES INSTITUCIONAIS -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 mt-8 pt-5 border-t border-white/25 text-center relative z-10">
+              <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm flex flex-col items-center">
+                <span class="material-icons text-red-200 mb-1.5" style="font-size: 24px;">handshake</span>
+                <span class="text-xs font-bold uppercase leading-snug">Valorizamos as relações humanas</span>
+              </div>
+              <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm flex flex-col items-center">
+                <span class="material-icons text-red-200 mb-1.5" style="font-size: 24px;">groups</span>
+                <span class="text-xs font-bold uppercase leading-snug">Colaboramos e comemoramos</span>
+              </div>
+              <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm flex flex-col items-center">
+                <span class="material-icons text-red-200 mb-1.5" style="font-size: 24px;">favorite</span>
+                <span class="text-xs font-bold uppercase leading-snug">Somos apaixonados pelo cliente</span>
+              </div>
+              <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm flex flex-col items-center">
+                <span class="material-icons text-red-200 mb-1.5" style="font-size: 24px;">trending_up</span>
+                <span class="text-xs font-bold uppercase leading-snug">Somos comprometidos com o resultado</span>
+              </div>
+              <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm flex flex-col items-center">
+                <span class="material-icons text-red-200 mb-1.5" style="font-size: 24px;">bolt</span>
+                <span class="text-xs font-bold uppercase leading-snug">Desafiamos o status quo</span>
+              </div>
+              <div class="p-3 bg-white/10 rounded-lg backdrop-blur-sm flex flex-col items-center">
+                <span class="material-icons text-red-200 mb-1.5" style="font-size: 24px;">verified_user</span>
+                <span class="text-xs font-bold uppercase leading-snug">Fazemos o que é certo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEÇÃO EXCLUSIVA: NOTÍCIAS INSTITUCIONAIS -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-2.5">
+              <div class="flex items-center space-x-2">
+                <span class="material-icons text-[#8A212E]" style="font-size: 24px;">newspaper</span>
+                <h2 class="font-display text-2xl font-bold text-ipog-blueDark uppercase">Notícias Institucionais</h2>
+              </div>
+              <a href="#" class="text-[15px] text-[#8A212E] font-bold hover:underline flex items-center space-x-1">
+                <span>Ver todas as notícias</span>
+                <span class="material-icons">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              
+              <!-- CARD NOTÍCIA 1 -->
+              <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="h-44 bg-gray-200 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="Convenção IPOG" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-[#8A212E] text-white text-xs font-bold px-2.5 py-1 rounded">INSTITUCIONAL</span>
+                  </div>
+                  <div class="p-5 space-y-2.5">
+                    <span class="text-sm text-[#7F7F7F] flex items-center space-x-1.5">
+                      <span class="material-icons" style="font-size: 16px;">calendar_today</span>
+                      <span>04 de Novembro de 2026</span>
+                    </span>
+                    <h3 class="font-bold text-lg text-ipog-blueDark leading-snug hover:text-[#8A212E] transition cursor-pointer">
+                      IPOG realiza Convenção Anual de Lideranças para alinhamento estratégico de 2027
+                    </h3>
+                    <p class="text-[15.5px] text-gray-600 leading-relaxed">
+                      Encontro reúne diretores, gerentes e coordenadores para celebrar as metas atingidas e apresentar as diretrizes de inovação para o próximo ciclo letivo.
+                    </p>
+                  </div>
+                </div>
+                <div class="p-5 pt-0">
+                  <a href="#" class="text-[15px] font-bold text-ipog-blue flex items-center space-x-1 hover:text-[#8A212E]">
+                    <span>Ler matéria completa</span>
+                    <span class="material-icons">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- CARD NOTÍCIA 2 -->
+              <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="h-44 bg-gray-200 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80" alt="Processos IPOG" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-ipog-blueDark text-white text-xs font-bold px-2.5 py-1 rounded">INOVAÇÃO</span>
+                  </div>
+                  <div class="p-5 space-y-2.5">
+                    <span class="text-sm text-[#7F7F7F] flex items-center space-x-1.5">
+                      <span class="material-icons" style="font-size: 16px;">calendar_today</span>
+                      <span>02 de Novembro de 2026</span>
+                    </span>
+                    <h3 class="font-bold text-lg text-ipog-blueDark leading-snug hover:text-[#8A212E] transition cursor-pointer">
+                      Novo módulo de Atendimento Consultivo melhora a experiência dos alunos e colaboradores
+                    </h3>
+                    <p class="text-[15.5px] text-gray-600 leading-relaxed">
+                      Iniciativa de gestão do conhecimento reduz o tempo de atendimento e unifica as diretrizes técnicas entre todos os setores da instituição.
+                    </p>
+                  </div>
+                </div>
+                <div class="p-5 pt-0">
+                  <a href="#" class="text-[15px] font-bold text-ipog-blue flex items-center space-x-1 hover:text-[#8A212E]">
+                    <span>Ler matéria completa</span>
+                    <span class="material-icons">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- CARD NOTÍCIA 3 -->
+              <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="h-44 bg-gray-200 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Alunos IPOG" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-ipog-greenDark text-white text-xs font-bold px-2.5 py-1 rounded">ACADÊMICO</span>
+                  </div>
+                  <div class="p-5 space-y-2.5">
+                    <span class="text-sm text-[#7F7F7F] flex items-center space-x-1.5">
+                      <span class="material-icons" style="font-size: 16px;">calendar_today</span>
+                      <span>28 de Outubro de 2026</span>
+                    </span>
+                    <h3 class="font-bold text-lg text-ipog-blueDark leading-snug hover:text-[#8A212E] transition cursor-pointer">
+                      Pós-Graduação em Psiconutrição abre novas turmas com módulo prático ao vivo
+                    </h3>
+                    <p class="text-[15.5px] text-gray-600 leading-relaxed">
+                      Programa inovador alia nutrição comportamental, neurociência e prática ambulatorial com atendimento supervisionado de pacientes reais.
+                    </p>
+                  </div>
+                </div>
+                <div class="p-5 pt-0">
+                  <a href="#" class="text-[15px] font-bold text-ipog-blue flex items-center space-x-1 hover:text-[#8A212E]">
+                    <span>Ler matéria completa</span>
+                    <span class="material-icons">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- PÁGINA 2: IPOG Arch. | CENTRO INTEGRADO DE INTELIGÊNCIA                   -->
+    <!-- ========================================================================= -->
+    <div id="pageArch" class="flex-1 flex w-full hidden bg-[#F4F5F7]">
+      
+      <!-- MENU LATERAL DA PÁGINA 2 (MESMA ESCALA TIPOGRÁFICA DO CIP: 16px / 13.5px) -->
+      <aside class="w-[275px] bg-white border-r border-[#E2E5EC] flex flex-col justify-between py-5 px-3.5 select-none shrink-0 overflow-y-auto custom-scrollbar">
+        <div class="space-y-2">
+          
+          <!-- TITULO DO MENU -->
+          <div class="px-3 pb-3 border-b border-gray-200">
+            <span class="font-display text-[13.5px] font-bold text-[#7F7F7F] uppercase tracking-wider block">Navegação Hierárquica</span>
+            <span class="text-lg font-extrabold text-ipog-blueDark">IPOG Arch.</span>
+          </div>
+
+          <!-- ITENS DO MENU -->
+          <nav class="space-y-1">
+            
+            <!-- HOME / PAINEL INICIAL -->
+            <button onclick="selectArchMenu('home', 'Painel Inicial & Avisos Gerais', 'home', 'home')" id="arch-menu-home" class="arch-menu-btn menu-active w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] text-left transition">
+              <span class="material-icons">home</span>
+              <span>Painel Inicial & Avisos</span>
+            </button>
+
+            <!-- BLOCO 1: DEPARTAMENTOS -->
+            <div class="pt-3 pb-1 px-3 font-display text-[13.5px] font-bold text-[#7F7F7F] uppercase tracking-wider">
+              Departamentos
+            </div>
+
+            <button onclick="selectArchMenu('dept-produtos', 'Produtos', 'inventory_2', 'dept')" id="arch-menu-dept-produtos" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">inventory_2</span>
+              <span>Produtos</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-compliance', 'Compliance & Jurídico', 'gavel', 'dept')" id="arch-menu-dept-compliance" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">gavel</span>
+              <span>Compliance & Jurídico</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-enterprise', 'Enterprise', 'rocket_launch', 'dept')" id="arch-menu-dept-enterprise" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">rocket_launch</span>
+              <span>Enterprise</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-marketing', 'Marketing', 'campaign', 'dept')" id="arch-menu-dept-marketing" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">campaign</span>
+              <span>Marketing</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-comercial', 'Comercial', 'payments', 'dept')" id="arch-menu-dept-comercial" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">payments</span>
+              <span>Comercial</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-rh', 'RH / T&D (CIP - Centro de Inteligência de Produto)', 'groups', 'rh-cip')" id="arch-menu-dept-rh" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#8A212E]">groups</span>
+              <span>RH / T&D</span>
+              <span class="ml-auto bg-[#8A212E] text-white font-display text-[12px] font-bold px-2 py-0.5 rounded">CIP</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-processos', 'Processos', 'settings', 'dept')" id="arch-menu-dept-processos" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">settings</span>
+              <span>Processos</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-ti', 'TI', 'computer', 'dept')" id="arch-menu-dept-ti" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">computer</span>
+              <span>TI</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-graduacao', 'Acadêmico - Graduação', 'school', 'dept')" id="arch-menu-dept-graduacao" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">school</span>
+              <span>Acadêmico - Graduação</span>
+            </button>
+
+            <button onclick="selectArchMenu('dept-pos', 'Acadêmico - Pós-Graduação', 'history_edu', 'dept')" id="arch-menu-dept-pos" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-medium text-[#1E293B] hover:bg-[#F1F3F6] text-left transition">
+              <span class="material-icons text-[#7F7F7F]">history_edu</span>
+              <span>Acadêmico - Pós-Graduação</span>
+            </button>
+
+            <!-- BLOCO 2: CHAMADOS INSTITUCIONAIS -->
+            <div class="pt-3 pb-1 px-3 font-display text-[13.5px] font-bold text-[#7F7F7F] uppercase tracking-wider border-t border-gray-200 mt-2">
+              Atendimento
+            </div>
+
+            <button onclick="selectArchMenu('chamados-main', 'Chamados Institucionais (Indique aqui a sua necessidade)', 'confirmation_number', 'chamado-central')" id="arch-menu-chamados-main" class="arch-menu-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-[16px] font-semibold text-[#8A212E] hover:bg-[#8A212E]/10 text-left transition">
+              <span class="material-icons text-[#8A212E]">confirmation_number</span>
+              <span>Chamados Institucionais</span>
+            </button>
+
+          </nav>
+        </div>
+      </aside>
+
+      <!-- ÁREA CENTRAL DE CONTEÚDO E BUSCA DO IPOG ARCH -->
+      <main class="flex-1 overflow-y-auto custom-scrollbar flex flex-col">
+        
+        <!-- CAMPO DE BUSCA DESTACADO NO TOPO (OCULTO QUANDO ESTIVER NA ABA RH / T&D - CIP) -->
+        <div id="archSearchBoxContainer" class="bg-white p-5 border-b border-gray-200 sticky top-0 z-30 shadow-xs">
+          <div class="max-w-5xl mx-auto">
+            <div class="relative flex items-center">
+              <span class="material-icons absolute left-4 text-[#7F7F7F]" style="font-size: 24px;">search</span>
+              <input type="text" id="archGlobalSearch" onkeyup="handleArchSearch(event)" 
+                     placeholder="Digite os termos-chave da sua dúvida (ex: prazo bolsa estudos graduação, ementa nutrição...)" 
+                     class="w-full bg-[#F8F9FB] border-2 border-gray-300 rounded-xl pl-12 pr-4 py-3.5 text-[16px] font-medium focus:outline-none focus:border-[#8A212E] focus:bg-white shadow-inner">
+            </div>
+            <p id="searchGuidanceText" class="text-[14.5px] text-[#525866] mt-2 ml-1 flex items-center space-x-1.5">
+              <span class="material-icons text-ipog-blue" style="font-size: 19px;">info</span>
+              <span>Digite palavras-chave da sua dúvida para localizar a orientação técnica ou a fila exata de abertura de chamados.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- ÁREA EXIBIDORA DO CONTEÚDO SELECIONADO -->
+        <div class="p-7 md:px-9 max-w-[1280px] mx-auto w-full flex-1 space-y-6">
+          
+          <!-- TITULO E IDENTIFICADOR DO MENU ATIVO (OCULTO NA VISÃO CIP POIS O CIP TEM CABEÇALHO PRÓPRIO) -->
+          <div id="archStandardHeader" class="flex items-center justify-between border-b border-gray-200 pb-4 flex-wrap gap-3">
+            <div class="flex items-center space-x-3.5">
+              <div class="w-12 h-12 rounded-xl bg-[#8A212E] text-white flex items-center justify-center font-bold shadow">
+                <span class="material-icons" id="activeCategoryIcon" style="font-size: 26px;">home</span>
+              </div>
+              <div>
+                <h1 class="font-display text-[29px] font-bold text-ipog-blueDark uppercase leading-tight" id="activeCategoryTitle">Painel Inicial & Avisos Gerais</h1>
+                <p class="text-[15.5px] text-[#525866]" id="activeCategorySubtitle">IPOG Arch. • Base Única do Conhecimento Corporativo</p>
+              </div>
+            </div>
+
+            <span class="bg-white text-[#1E293B] border border-gray-300 px-3.5 py-1.5 rounded-lg text-[14.5px] font-semibold shadow-2xs" id="activeItemCount">
+              Mostrando ativos disponíveis
+            </span>
+          </div>
+
+          <!-- ÁREA DINÂMICA DE CARDS / CIP / CHAMADOS -->
+          <div id="archCardsContainer" class="space-y-5">
+            <!-- JS Injeta os cards ou o sistema CIP completo aqui -->
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- MODAL ÚNICO COM OS 4 INSUMOS BASE DO CIP -->
+  <dialog id="insumosModal">
+    <div class="dialog-header">
+      <h2>Insumos Base — Centro de Inteligência de Produto (CIP)</h2>
+      <button class="btn-close-dialog" id="btnCloseInsumos" aria-label="Fechar">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+
+    <p style="font-size:16px; color:var(--ipog-gray); margin-bottom:16px;">
+      Estes são os quatro insumos estruturados produzidos pela equipe de Produtos que alimentam as respostas por Área e Curso:
+    </p>
+
+    <div class="insumos-list">
+      <div class="insumo-item">
+        <span class="material-icons">menu_book</span>
+        <div>
+          <strong>Guia de Inteligência de Produto</strong>
+          <small>Posicionamento comercial, trilha de aprendizagem, critérios de indicação, equivalência de portfólio, matriz curricular e objeções.</small>
+        </div>
+      </div>
+      <div class="insumo-item">
+        <span class="material-icons">podcasts</span>
+        <div>
+          <strong>CIPcast</strong>
+          <small>Episódios em áudio e vídeo com simulações reais de atendimento consultivo, diagnóstico de dor e fechamento comercial.</small>
+        </div>
+      </div>
+      <div class="insumo-item">
+        <span class="material-icons">ondemand_video</span>
+        <div>
+          <strong>Videoaulas em Microlearning</strong>
+          <small>Pílulas objetivas de capacitação rápida sobre diferenciais competitivos, perfil do público e argumentos de conversão por curso.</small>
+        </div>
+      </div>
+      <div class="insumo-item">
+        <span class="material-icons">school</span>
+        <div>
+          <strong>Projeto Pedagógico</strong>
+          <small>Ementas oficiais dos módulos, carga horária, ferramentas aplicadas, certificações e currículo da coordenação e corpo docente.</small>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TOAST DE NOTIFICAÇÃO UNIFICADO (CÓPIA E ALERTAS DE REPETIÇÃO) -->
+  <div id="copyToast" class="fixed bottom-6 right-6 bg-[#8A212E] text-white text-base px-5 py-4 rounded-lg shadow-2xl z-50 transform translate-y-24 opacity-0 transition-all duration-300 flex items-center space-x-3 max-w-md" role="alert">
+    <span class="material-icons text-white text-2xl" id="toastIcon">check_circle</span>
+    <div>
+      <b class="block text-base" id="toastTitle">Texto copiado com sucesso!</b>
+      <span class="text-sm text-white/90" id="toastSubtitle">Pronto para colar no atendimento ou sistema.</span>
+    </div>
+  </div>
+
+  <!-- SCRIPT DE LÓGICA E DADOS DA APLICAÇÃO INTEGRADA -->
+  <script>
+    /* ==========================================================================
+       1. DADOS GERAIS DO IPOG ARCH. (DEPARTAMENTOS & CHAMADOS)
+       ========================================================================== */
+    const archData = [
+      {
+        id: "P01",
+        type: "dept",
+        deptKey: "dept-produtos",
+        title: "Fichamento Técnico e RIP: Pós-Graduação em Psiconutrição",
+        deptName: "Produtos",
+        icon: "inventory_2",
+        summary: "Resumo executivo de ementa, duração (432h), público-alvo e prática supervisionada.",
+        content: "A Pós-Graduação em Comportamento Alimentar e Psiconutrição possui carga horária de 432h (12 a 14 meses) em formato On-line Ao Vivo. O curso inclui prática ambulatorial supervisionada com pacientes reais ao vivo.",
+        tags: ["Produtos", "RIP", "Ementa", "Psiconutrição", "Nutrição"]
+      },
+      {
+        id: "C01",
+        type: "dept",
+        deptKey: "dept-compliance",
+        title: "Diretriz Regulatória: Limites de Atuação CFP / CFN para Psicólogos",
+        deptName: "Compliance & Jurídico",
+        icon: "gavel",
+        summary: "Orientação obrigatória sobre permissões contratuais para psicólogos inscritos na pós.",
+        content: "Psicólogos inscritos no curso adquirem raciocínio clínico de comportamento alimentar, porém NÃO estão autorizados a prescrever dietas (atribuição exclusiva do Nutricionista - Lei 8.234/91).",
+        tags: ["Compliance", "Psicólogo", "CFP", "CFN", "Prescrição"]
+      },
+      {
+        id: "E01",
+        type: "dept",
+        deptKey: "dept-enterprise",
+        title: "Catálogo Modular B2B: Formações In-Company Customizadas",
+        deptName: "Enterprise",
+        icon: "rocket_launch",
+        summary: "Matriz flexível para montagem de propostas corporativas de capacitação de equipes.",
+        content: "Estrutura de combinação rápida de disciplinas dos Cursos Pai para atendimento a demandas corporativas (B2B), permitindo gerar minutas curriculares em menos de 10 minutos.",
+        tags: ["Enterprise", "B2B", "In-Company", "Propostas"]
+      },
+      {
+        id: "M01",
+        type: "dept",
+        deptKey: "dept-marketing",
+        title: "Persona e Dores Principais: Profissional de Saúde Mental e Nutrição",
+        deptName: "Marketing",
+        icon: "campaign",
+        summary: "Mapeamento de apelos emocionais e argumentos de venda validados.",
+        content: "Dor central do lead: 'Meu paciente não sustenta a dieta por questões emocionais e desistência no consultório'. Solução: Ferramentas práticas de adesão e Psiconutrição.",
+        tags: ["Marketing", "Persona", "Dores", "Vendas"]
+      },
+      {
+        id: "COM01",
+        type: "dept",
+        deptKey: "dept-comercial",
+        title: "Contorno de Objeção: 'A pós on-line possui o mesmo valor da presencial?'",
+        deptName: "Comercial",
+        icon: "payments",
+        summary: "Argumentário de alta conversão para atendimento ao lead via WhatsApp.",
+        content: "[Nome do Lead], o formato Ao Vivo permite que você interaja em tempo real com o professor e participe dos atendimentos ambulatoriais supervisionados com pacientes reais sem custos de deslocamento.",
+        tags: ["Comercial", "Objeção", "WhatsApp", "Preço"]
+      },
+      {
+        id: "PR01",
+        type: "dept",
+        deptKey: "dept-processos",
+        title: "Mapeamento de Fluxo: Tramitação de Documentos Acadêmicos",
+        deptName: "Processos",
+        icon: "settings",
+        summary: "Diagrama de passagem de bastão entre Comercial, Secretaria e Acadêmico.",
+        content: "Passo a passo padronizado de verificação de diploma de graduação para validação de matrícula em pós-graduação lato sensu.",
+        tags: ["Processos", "Fluxo", "Matrícula", "Secretaria"]
+      },
+      {
+        id: "T01",
+        type: "dept",
+        deptKey: "dept-ti",
+        title: "Políticas de Segurança e Acesso Único (SSO / Azure AD)",
+        deptName: "TI",
+        icon: "computer",
+        summary: "Diretrizes de autenticação para sistemas internos e SharePoint.",
+        content: "Todos os acessos a plataformas do IPOG utilizam credenciais corporativas unificadas com autenticação em dois fatores (MFA).",
+        tags: ["TI", "Segurança", "SSO", "Azure"]
+      },
+      {
+        id: "G01",
+        type: "dept",
+        deptKey: "dept-graduacao",
+        title: "Diretrizes de Matriz Curricular Flexível - Graduação",
+        deptName: "Acadêmico - Graduação",
+        icon: "school",
+        summary: "Normativa de aproveitamento de estudos e atividades complementares.",
+        content: "Regulamento interno para equivalência de disciplinas cursadas em outras IES para ingresso por transferência externa na graduação.",
+        tags: ["Graduação", "Matriz", "Equivalência"]
+      },
+      {
+        id: "POS01",
+        type: "dept",
+        deptKey: "dept-pos",
+        title: "Regulamento de TCC e Artigo Científico Lato Sensu",
+        deptName: "Acadêmico - Pós-Graduação",
+        icon: "history_edu",
+        summary: "Normas de entrega opcional de Trabalho de Conclusão de Curso.",
+        content: "De acordo com a Resolução CNE/CES nº 1/2018, a entrega de TCC na pós-graduação lato sensu do IPOG segue caráter facultativo, exceto para cursos com exigência legal específica.",
+        tags: ["Pós-Graduação", "TCC", "Regulamento", "MEC"]
+      }
+    ];
+
+    /* ==========================================================================
+       2. BASE SISTÊMICA DO CIP (ÁREAS -> CURSOS -> ARGUMENTOS -> REPETIÇÃO)
+       ========================================================================== */
+    function normalizeStr(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^\w\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const macroThemes = {
+      gestao: {
+        accent: "#F3AD39",
+        contrast: "#1E293B",
+        soft: "linear-gradient(180deg, #FFFDF5 0%, #FEF8E4 100%)",
+        border: "#FCD34D"
+      },
+      saude: {
+        accent: "#05A48C",
+        contrast: "#FFFFFF",
+        soft: "linear-gradient(180deg, #F3FBF9 0%, #E6F6F3 100%)",
+        border: "#99F6E4"
+      },
+      tecnologia: {
+        accent: "#0C1A36",
+        contrast: "#FFFFFF",
+        soft: "linear-gradient(180deg, #F4F6FA 0%, #E9EEF5 100%)",
+        border: "#CBD5E1"
+      },
+      engenharia: {
+        accent: "#113A78",
+        contrast: "#FFFFFF",
+        soft: "linear-gradient(180deg, #F2F6FC 0%, #E7EFFB 100%)",
+        border: "#BFDBFE"
+      },
+      direito: {
+        accent: "#8A212E",
+        contrast: "#FFFFFF",
+        soft: "linear-gradient(180deg, #FDF2F4 0%, #F9E4E8 100%)",
+        border: "#FECDD3"
+      },
+      comunicacao: {
+        accent: "#8A212E",
+        contrast: "#FFFFFF",
+        soft: "linear-gradient(180deg, #FDF2F4 0%, #F9E4E8 100%)",
+        border: "#FECDD3"
+      }
+    };
+
+    function applyMacroTheme(macroKey) {
+      const theme = macroThemes[macroKey] || macroThemes.gestao;
+      const root = document.documentElement;
+      root.style.setProperty("--active-accent", theme.accent);
+      root.style.setProperty("--active-accent-contrast", theme.contrast);
+      root.style.setProperty("--active-accent-soft", theme.soft);
+      root.style.setProperty("--active-accent-border", theme.border);
+    }
+
+    const coursesByArea = {
+      "Contabilidade": [
+        {
+          name: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+          macro: "gestao",
+          meta: "432h • 12 módulos • Presencial e On-line Ao Vivo • Coord. Prof. Pós-Dr. Fellipe Guerra",
+          samplePlaceholder: "Ex.: Sou advogado e o curso tem Contabilidade no nome. Ele serve para mim?",
+          sampleQuestions: [
+            "Qual certificado eu recebo ao final? Existe mesmo uma Dupla Certificação?",
+            "Sou advogado e o curso tem Contabilidade no nome. Ele não é focado demais em cálculos?",
+            "O curso ensina alguma ferramenta prática ou uso de Inteligência Artificial na área fiscal?"
+          ]
+        }
+      ],
+      "Psicologia": [
+        {
+          name: "ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica",
+          macro: "saude",
+          meta: "432h • 12 módulos • Presencial e On-line Ao Vivo • Coord. Prof. Dr. Fernando José Silveira",
+          samplePlaceholder: "Ex.: Não sou psicólogo, sou fonoaudiólogo ou pedagogo. Esse curso serve para mim?",
+          sampleQuestions: [
+            "É preciso ter graduação concluída para fazer o curso?",
+            "Não sou psicólogo, sou fonoaudiólogo ou pedagogo. Esse curso serve para mim?",
+            "Por que os módulos 10 e 11 não ficam gravados?"
+          ]
+        }
+      ],
+      "Tecnologia da Informação": [
+        {
+          name: "Pós-Graduação em Ciência de Dados",
+          macro: "tecnologia",
+          meta: "432h • 12 módulos • On-line e Ao Vivo via Zoom • Coord. Prof. Dr. Álvaro Farias Pinheiro",
+          samplePlaceholder: "Ex.: Não sou da área de TI e nunca programei na vida. Vou conseguir acompanhar o curso?",
+          sampleQuestions: [
+            "Não sou da área de TI e nunca programei na vida. Vou conseguir acompanhar o curso?",
+            "Já fiz vários cursos livres de Python e Power BI na internet. O que essa pós entrega de avançado?",
+            "O curso aborda Inteligência Artificial moderna, Deep Learning e dados não estruturados?"
+          ]
+        }
+      ]
+    };
+
+    const sentForTreatmentRegistry = [
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        normalizedText: "como explicar de forma simples para o empresario o impacto pratico do split payment abordado no modulo 11",
+        keywords: ["split payment", "modulo 11"]
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        normalizedText: "quais agentes de inteligencia artificial especificos sao criados na disciplina de abertura para auditoria do sped",
+        keywords: ["agentes de inteligencia artificial", "abertura para auditoria"]
+      },
+      {
+        area: "Psicologia",
+        course: "ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica",
+        normalizedText: "como argumentar sobre a aplicacao de aba em escolas inclusivas para coordenadores pedagogicos",
+        keywords: ["escolas inclusivas", "coordenadores pedagogicos"]
+      },
+      {
+        area: "Psicologia",
+        course: "ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica",
+        normalizedText: "quais sao os diferenciais praticos do modulo de psicomotricidade e brincar terapeutico frente a cursos tradicionais",
+        keywords: ["psicomotricidade", "brincar terapeutico"]
+      },
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        normalizedText: "qual a diferenca pratica entre esta pos em ciencia de dados e a pos em engenharia de dados ou inteligencia artificial",
+        keywords: ["engenharia de dados", "diferenca pratica entre esta pos"]
+      },
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        normalizedText: "no projeto integrador com mentoria modulo 12 o aluno pode usar uma base de dados real da propria empresa onde trabalha",
+        keywords: ["base de dados real", "propria empresa"]
+      }
+    ];
+
+    function isQuestionRepeated(normQ, area, course) {
+      return sentForTreatmentRegistry.some(item => {
+        if (item.area !== area || item.course !== course) return false;
+        if (item.normalizedText === normQ) return true;
+        return item.keywords.some(kw => normQ.includes(normalizeStr(kw)));
+      });
+    }
+
+    const cipKnowledgeBase = [
+      /* -------------------- CONTABILIDADE -------------------- */
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 1 • Pré-Requisitos e Público",
+        keywords: ["graduacao", "ciencias contabeis", "formado em contabilidade", "requisito", "administrador", "economista", "faturamento"],
+        title: "1. Pré-Requisitos e Formação: Precisa Ser Formado em Ciências Contábeis?",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Sim, é obrigatório possuir diploma de graduação em nível superior concluído, por exigência regulatória do MEC para MBAs e para garantir o nível executivo da turma. Porém, <strong>você não precisa ser formado em Contabilidade</strong>."</p>
+          <p>"O curso foi desenhado para graduados que atuam ou desejam atuar nas áreas Contábil, Fiscal/Tributária, Jurídica, Faturamento, Compras, Logística e Tecnologia. Manter essa diversidade de perfis em sala enriquece o networking e reflete a rotina multidisciplinar das empresas."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 1 - Pergunta 1)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 1 • Público Jurídico",
+        keywords: ["advogado", "advogada", "direito", "calculos", "focado demais em calculos", "juridico"],
+        title: "2. Sou Advogado(a) e o Curso Tem 'Contabilidade' no Nome: Serve Para Mim?",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Pelo contrário, esse é o casamento perfeito para alavancar sua carreira jurídica. Na faculdade de Direito, aprende-se a teoria constitucional, mas não se ensina a rotina prática de emissão de notas, apuração de guias, operação do SPED e impactos financeiros reais das empresas."</p>
+          <p>"Neste MBA, você domina o Direito Tributário aplicado à operação diária — inclusive com módulos dedicados a <strong>Processos Administrativos e Judiciais</strong> e <strong>Recuperação de Créditos Judiciais</strong> —, tornando-se um advogado tributarista que entende a linguagem dos números e resolve problemas concretos de caixa dos clientes."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 1 - Pergunta 2)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 1 • Dupla Certificação",
+        keywords: ["certificado", "dupla certificacao", "extensao", "reforma tributaria", "portal do aluno"],
+        title: "3. Como Funciona a Dupla Certificação (MBA + Extensão em Reforma Tributária)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Ao concluir as 432 horas (12 módulos), você recebe o <strong>Certificado Oficial de MBA em Contabilidade Tributária e Inteligência Fiscal</strong> (reconhecido pelo MEC com nota máxima) e, ao ser aprovado nos três módulos específicos do eixo de consumo e transição, você solicita gratuitamente pelo Portal do Aluno o <strong>Certificado de Extensão Universitária em Reforma Tributária</strong>."</p>
+          <p>"Você sai com uma titulação permanente para toda a carreira somada à chancela específica da Reforma Tributária."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 1 - Pergunta 3)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 1 • Posicionamento de Nome",
+        keywords: ["nao se chama", "nome do curso", "mba em reforma", "temporario", "2033"],
+        title: "4. Por Que o Curso Não Se Chama 'MBA em Reforma Tributária'?",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Por uma questão de ética acadêmica e proteção ao seu currículo a longo prazo. A Reforma Tributária é um período transitório (de 2023 a 2033). Se vendêssemos um curso com nome de algo passageiro, daqui a alguns anos o seu diploma perderia valor de mercado."</p>
+          <p>"O título de especialista em Contabilidade Tributária e Inteligência Fiscal é permanente e sustentável para toda a sua vida profissional — e, dentro dele, você recebe a atualização completa da Reforma da Renda e do Consumo com a Dupla Certificação."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 1 - Pergunta 4)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 2 • Impacto na Rotina",
+        keywords: ["pratica", "escritorio", "melhorar minhas entregas", "rotina", "recuperacao de creditos", "planejamento", "ibs", "cbs"],
+        title: "5. Como o MBA Melhora Suas Entregas Desde os Primeiros Módulos (4 Frentes)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Ele tira você da operação braçal e repetitiva, transformando sua atuação em inteligência fiscal estratégica em quatro frentes imediatas:"</p>
+          <ul>
+            <li><strong>Blindagem contra multas na transição:</strong> Parametrização e apuração dos novos tributos (IBS, CBS e Imposto Seletivo) junto às regras vigentes (ICMS, ISS, IRPJ/CSLL e Simples Nacional).</li>
+            <li><strong>Auditoria Digital Preventiva:</strong> Cruzamentos automáticos no SPED (EFD, ECD, ECF, EFD-Reinf e eSocial) antes da transmissão à Receita.</li>
+            <li><strong>Geração de caixa imediato:</strong> Metodologias práticas de Recuperação de Créditos Administrativos e Judiciais dos últimos 5 anos.</li>
+            <li><strong>Planejamento Tributário Real:</strong> Planilhas de simulação e checklists para comparar Lucro Real, Presumido e Simples.</li>
+          </ul>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 2 - Pergunta 5)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 2 • IA na Área Fiscal",
+        keywords: ["inteligencia artificial", "ia", "ferramenta pratica", "agentes", "sped", "dashboard", "automacao"],
+        title: "6. Inteligência Artificial Aplicada à Contabilidade e Rotina Fiscal",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Temos uma disciplina exclusiva logo na abertura da matriz: <strong>IA na Contabilidade e Fiscal: Automatização, Escrita e Conformidade Inteligente</strong>."</p>
+          <p>"Você aprende na prática a criar agentes de Inteligência Artificial para atuar como assistentes de consultoria, auditoria e planejamento tributário, além de montar Dashboards de viabilidade e valuation e automatizar cruzamentos fiscais e detecção de inconsistências no SPED."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 2 - Pergunta 6)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 2 • PIS e COFINS na Transição",
+        keywords: ["pis", "cofins", "impostos que vao acabar", "extintos", "retroativo", "5 anos"],
+        title: "7. Por Que Estudar PIS e COFINS Se Eles Vão Acabar?",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Dominar PIS e COFINS hoje é o que protege seus clientes de autuações milionárias por três motivos objetivos:"</p>
+          <ul>
+            <li>Continuam vigentes e sendo apurados diariamente até sua extinção definitiva;</li>
+            <li>Mesmo após a substituição pela CBS, a Receita Federal tem <strong>5 anos de prazo decadencial</strong> para fiscalizar e cobrar o passado;</li>
+            <li>Grande parte das oportunidades de <strong>Recuperação de Créditos Tributários</strong> hoje está justamente nos pagamentos a maior de PIS/COFINS dos últimos 5 anos.</li>
+          </ul>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 2 - Pergunta 7)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 3 • Auditoria Contábil vs. Digital",
+        keywords: ["auditor contabil", "auditoria independente", "cnai", "registro", "auditoria digital"],
+        title: "8. Este MBA Concede Registro de Auditor Contábil Independente (CNAI)?",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"É fundamental esclarecer com total transparência técnica: nenhuma pós-graduação no Brasil concede diretamente o registro de Auditor Contábil Independente, pois essa função exige graduação em Ciências Contábeis e aprovação no exame do <strong>CNAI do Conselho Federal de Contabilidade (CFC)</strong>."</p>
+          <p>"O que este MBA entrega é o domínio completo da <strong>Auditoria Digital e Fiscal</strong> — o cruzamento eletrônico de dados tributários, malhas fiscais e arquivos do SPED —, habilitando contadores, advogados e consultores a atuarem na prevenção de riscos e auditoria tributária de alto nível."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 3 - Pergunta 8)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 3 • Coordenação e Workshop",
+        keywords: ["coordena", "professor", "fellipe guerra", "rondinelly", "workshop", "docente", "sefaz", "cfc"],
+        title: "9. Autoridade da Coordenação (Prof. Fellipe Guerra) e Workshop Mensal Ao Vivo",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"O curso é coordenado pelo <strong>Prof. Fellipe Guerra</strong> — Conselheiro Efetivo e Coordenador Adjunto da Câmara Técnica do CFC, Pós-Doutor em Contabilidade pela USP, Presidente da Comissão de Direito Contábil da OAB-CE/CFOAB e autor de 16 livros."</p>
+          <p>"Ao lado dele, você tem o atual Presidente do CRC-CE (Prof. Rondinelly Coelho), auditores fiscais da SEFAZ-GO e SEFAZ-BA e doutores pela USP e UnB. Como bônus exclusivo, você ainda participa do <strong>Workshop Mensal ao vivo com Fellipe Guerra</strong> sobre atualidades contábeis e tributárias durante o curso."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 3 - Pergunta 9)"
+      },
+      {
+        area: "Contabilidade",
+        course: "MBA em Contabilidade Tributária e Inteligência Fiscal",
+        category: "Nível 3 e 4 • Urgência e ROI",
+        keywords: ["esperar", "2033", "agora", "preco", "preço", "caro", "investimento", "ead", "retorno", "95%"],
+        title: "10 e 11. Urgência da Transição (Agora vs. 2033) e Retorno Sobre Investimento (ROI)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"A transição vai até 2033, mas a convivência entre os dois sistemas e o preenchimento dos novos campos já impactam as notas e o caixa das empresas agora. Esperar significa perder os próximos anos de honorários consultivos para profissionais mais preparados."</p>
+          <p>"Além disso, cerca de <strong>95% das empresas brasileiras pagam impostos a mais</strong>. Com um único projeto de Recuperação de Créditos Tributários (administrativa ou judicial) ou revisão de regime tributário aplicando os checklists do curso, seus honorários de êxito pagam múltiplas vezes o valor inteiro deste MBA."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — MBA Contabilidade Tributária e Inteligência Fiscal (Nível 3 e 4 - Perguntas 10 e 11)"
+      },
+
+      /* -------------------- PSICOLOGIA / ABA -------------------- */
+      {
+        area: "Psicologia",
+        course: "ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica",
+        category: "Nível 1 • Pré-Requisitos e Elegibilidade",
+        keywords: ["graduacao", "graduado", "faculdade", "acompanhante", "at", "sem nivel superior", "diploma", "mec", "requisito"],
+        title: "1. Exigência de Graduação Concluída (Acompanhante Terapêutico / Estudante)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Sim, é obrigatório ter o diploma de graduação em nível superior concluído. Tanto por exigência regulatória do MEC para cursos de Pós-Graduação Lato Sensu quanto pelo rigor técnico da formação: você vai aprender a realizar avaliações funcionais complexas, pontuar protocolos internacionais e assinar Planos de Ensino Individualizados (PEI/PIC)."</p>
+          <p>"Manter a turma exclusivamente com profissionais já graduados garante que o nível das discussões clínicas e das supervisões seja altíssimo."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em ABA e Neurodivergências (Nível 1 - Pergunta 1)"
+      },
+      {
+        area: "Psicologia",
+        course: "ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica",
+        category: "Nível 1 • Público Multidisciplinar",
+        keywords: ["nao sou psicologo", "fonoaudiologo", "pedagogo", "psicopedagogo", "terapeuta ocupacional", "fisioterapeuta", "medico", "serve para mim"],
+        title: "2. Não Sou Psicólogo (Fonoaudiólogo, Pedagogo, TO, Fisioterapeuta ou Médico)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Com certeza, e esse é um dos maiores diferenciais do projeto. Nossa matriz foi estruturada exatamente para graduados da saúde e da educação, trazendo fonoaudióloga clínica com experiência hospitalar no Albert Einstein e Rede D'Or e especialista em psicomotricidade no corpo docente."</p>
+          <p>"Você aplica tudo dentro das prerrogativas do seu conselho de classe, falando exatamente a mesma língua técnica de clínicas e convênios."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em ABA e Neurodivergências (Nível 1 - Pergunta 2)"
+      },
+      {
+        area: "Psicologia",
+        course: "ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica",
+        category: "Nível 1 • Certificação MEC e CABA-BR",
+        keywords: ["certificado", "certificacao", "caba", "caba-br", "validade", "coordenador", "fernando"],
+        title: "3. Certificação Oficial MEC e Alinhamento ao Padrão Ouro CABA-BR",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Ao concluir os 12 módulos (432 horas-aula), você recebe o Certificado Oficial de Especialista (Pós-Graduação Lato Sensu) emitido pelo IPOG (nota máxima no MEC)."</p>
+          <p>"Toda a matriz curricular foi desenhada seguindo rigorosamente as recomendações e ementas da <strong>Certificação CABA-BR</strong>, coordenada pelo Prof. Dr. Fernando José Silveira (Doutor em Psicologia e especialista pelo HCFMUSP)."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em ABA e Neurodivergências (Nível 1 - Pergunta 3)"
+      },
+      {
+        area: "Psicologia",
+        course: "ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica",
+        category: "Nível 3 • Modalidades e Gravação CFP",
+        keywords: ["diferenca", "modalidade", "online", "presencial", "gravacao", "gravado", "modulo 10", "modulo 11", "cfp"],
+        title: "4. Diferença Entre Presencial vs. On-line e Por Que os Módulos 10 e 11 Não São Gravados",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Os 10 primeiros módulos, as 432 horas e as parcerias (Collect ABA e 20% off na Editora Vetor) são idênticos. No <strong>Presencial</strong>, os Módulos 11 e 12 trazem <em>Práticas de Intervenção e Supervisão Clínica</em> para quem quer levar casos reais. No <strong>On-line e Ao Vivo</strong>, os Módulos 11 e 12 trazem <em>Estratégias Avançadas de Intervenção</em> com simulações guiadas de alta precisão."</p>
+          <p>"Apenas os Módulos 10 e 11 não ficam gravados por exigência ética expressa do <strong>Conselho Federal de Psicologia (CFP)</strong> para proteger o sigilo de casos clínicos e famílias."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em ABA e Neurodivergências (Nível 3 - Perguntas 9 e 10)"
+      },
+
+      /* -------------------- TECNOLOGIA DA INFORMAÇÃO -------------------- */
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        category: "Nível 1 • Pré-Requisitos e Público",
+        keywords: ["graduacao", "faculdade", "suporte", "tecnico", "requisito", "diploma", "mec"],
+        title: "1. Exigência de Graduação Concluída para Cursar Ciência de Dados",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Sim, é obrigatório possuir diploma de graduação em nível superior concluído. Tanto por exigência regulatória do MEC para cursos de Pós-Graduação Lato Sensu quanto pelo nível estratégico das discussões: você vai modelar algoritmos preditivos, gerir o ciclo de vida de projetos de dados e dialogar diretamente com executivos e C-levels."</p>
+          <p>"Manter a turma exclusivamente com profissionais graduados garante que o nível técnico e o networking das aulas sejam de altíssimo padrão."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em Ciência de Dados (Nível 1 - Pergunta 1)"
+      },
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        category: "Nível 1 • Transição de Carreira / Programação do Zero",
+        keywords: ["nao sou da area de ti", "nunca programei", "python", "do zero", "administracao", "economia", "engenharia", "negocios", "acompanhar"],
+        title: "2. Não Sou de TI e Nunca Programei em Python: Consigo Acompanhar?",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Com certeza — e essa matriz foi desenhada exatamente para permitir essa transição com segurança. Você não precisa saber programar antes de entrar."</p>
+          <p>"O curso começa nivelando os fundamentos com <strong>Introdução à Ciência de Dados</strong> e <strong>Estatística Aplicada</strong>, e logo no Módulo 3 entra com <strong>Python Essencial</strong>, onde você aprende a estruturar o ambiente, dominar a lógica de programação e fazer consultas a bancos de dados partindo literalmente do zero. Além disso, profissionais de negócios já entendem as dores corporativas que os algoritmos precisam resolver."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em Ciência de Dados (Nível 1 - Pergunta 2)"
+      },
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        category: "Nível 1 • Certificação e Coordenação",
+        keywords: ["certificado", "reconhecimento", "coordenador", "alvaro", "ufpe", "tcu", "ita", "docente"],
+        title: "3. Certificação MEC e Peso da Coordenação (Prof. Dr. Álvaro Farias Pinheiro)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Ao concluir os 12 módulos (432 horas-aula), você recebe o Certificado Oficial de Especialista em Ciência de Dados (Pós-Graduação Lato Sensu) emitido pelo IPOG, instituição credenciada com nota máxima pelo MEC."</p>
+          <p>"O curso é coordenado pelo <strong>Prof. Dr. Álvaro Farias Pinheiro</strong> (Pós-Doutor em IA pela UFPE, Doutor em Engenharia da Computação, Diretor-Geral de Inovação e IA em Saúde de PE e pesquisador do CNPq na UFPE e Fiocruz), acompanhado por Auditor Federal do TCU formado pelo ITA e líderes de Ciência de Dados atuantes no mercado."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em Ciência de Dados (Nível 1 - Pergunta 3)"
+      },
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        category: "Nível 2 • IA Moderna, Deep Learning e Séries Temporais",
+        keywords: ["deep learning", "inteligencia artificial", "redes neurais", "lstm", "series temporais", "imagem", "audio", "texto", "nao estruturados", "machine learning"],
+        title: "4. Inteligência Artificial Moderna, Deep Learning e Séries Temporais (LSTM)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Sim, de forma profunda e aplicada. Você não fica restrito a tabelas numéricas e regressões básicas:"</p>
+          <ul>
+            <li><strong>Machine Learning Nível 1 e 2:</strong> Regressão Linear, Árvores de Decisão, Random Forest, K-Means, Agrupamento Hierárquico e descoberta de padrões em dados não rotulados;</li>
+            <li><strong>Deep Learning:</strong> Arquiteturas de Redes Neurais Profundas para modelar dados não estruturados como <strong>imagens, áudio e texto</strong>;</li>
+            <li><strong>Time Series Forecasting:</strong> Redes Neurais Recorrentes e modelos <strong>LSTM</strong> para projeção de demanda, vendas e sazonalidade;</li>
+            <li><strong>Data Storytelling:</strong> Tradução executiva no Power BI e Google Data Studio para C-levels.</li>
+          </ul>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em Ciência de Dados (Nível 2 - Perguntas 5 e 6)"
+      },
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        category: "Nível 2 • Bootcamp e Projeto Mentorado",
+        keywords: ["cursos livres", "bootcamp", "mentoria", "projeto integrador", "portfolio", "avancado", "power bi"],
+        title: "5. Diferencial vs. Cursos Livres: Bootcamp (Módulo 6) e Projeto Mentorado (Módulo 12)",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Cursos livres ensinam sintaxe de código isolada, mas não validam sua autonomia nem entregam portfólio real. Na nossa pós-graduação, você conta com dois marcos exclusivos:"</p>
+          <ul>
+            <li><strong>Bootcamp no meio do curso (Módulo 6):</strong> Imersão prática onde você enfrenta um desafio real de forma independente — da coleta e limpeza até a apresentação de insights — antes de avançar para Deep Learning;</li>
+            <li><strong>Projeto Integrador com Mentoria (Módulo 12):</strong> Você encerra o curso construindo uma solução completa com dados reais de mercado sob mentoria direta de especialistas, saindo com um ativo concreto no portfólio.</li>
+          </ul>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em Ciência de Dados (Nível 2 - Pergunta 7)"
+      },
+      {
+        area: "Tecnologia da Informação",
+        course: "Pós-Graduação em Ciência de Dados",
+        category: "Nível 3 e 4 • Urgência e ROI",
+        keywords: ["sozinho", "ano que vem", "agora", "preco", "preço", "caro", "investimento", "bootcamp rapido", "ead", "dispersar"],
+        title: "6. Por Que Fazer Agora (vs. Estudar Sozinho) e Justificativa de Investimento",
+        speech: `
+          <p><strong>Argumento do Consultor:</strong></p>
+          <p>"Estudar sozinho na internet costuma gerar meses de tentativa e erro sem método, sem visão de negócios e sem certificação. Como as aulas são 100% ao vivo via Zoom em apenas <strong>1 final de semana por mês</strong>, você tira dúvidas de código na hora sem comprometer sua rotina semanal."</p>
+          <p>"Hoje, Ciência de Dados está entre as áreas de maior remuneração e demanda executiva do país. Uma única promoção interna, transição de carreira ou projeto preditivo que você fechar com essa chancela já paga múltiplas vezes o valor total da especialização."</p>
+        `,
+        source: "Fonte: Guia de Inteligência de Produto — Pós-Graduação em Ciência de Dados (Nível 3 e 4 - Perguntas 8, 9 e 10)"
+      }
+    ];
+
+    let currentArchMenu = "home";
+    let selectedCipArea = "";
+    let selectedCipMacro = "";
+    let selectedCipCourse = "";
+
+    /* ==========================================================================
+       3. NAVEGAÇÃO ENTRE PÁGINAS E MENUS DO IPOG ARCH.
+       ========================================================================== */
+    function switchPage(page) {
+      const pageIntranet = document.getElementById('pageIntranet');
+      const pageArch = document.getElementById('pageArch');
+      const btn1 = document.getElementById('btnView1');
+      const btn2 = document.getElementById('btnView2');
+
+      if (page === 'intranet') {
+        pageIntranet.classList.remove('hidden');
+        pageArch.classList.add('hidden');
+        btn1.className = "px-4 py-1.5 rounded-md font-semibold transition flex items-center space-x-2 bg-[#8A212E] text-white shadow text-sm md:text-base";
+        btn2.className = "px-4 py-1.5 rounded-md font-semibold transition flex items-center space-x-2 bg-ipog-blueDark/80 hover:bg-ipog-blue text-gray-200 hover:text-white border border-gray-500 text-sm md:text-base";
+      } else {
+        pageIntranet.classList.add('hidden');
+        pageArch.classList.remove('hidden');
+        btn2.className = "px-4 py-1.5 rounded-md font-semibold transition flex items-center space-x-2 bg-[#8A212E] text-white shadow text-sm md:text-base";
+        btn1.className = "px-4 py-1.5 rounded-md font-semibold transition flex items-center space-x-2 bg-ipog-blueDark/80 hover:bg-ipog-blue text-gray-200 hover:text-white border border-gray-500 text-sm md:text-base";
+        
+        if (currentArchMenu === "home") {
+          selectArchMenu('home', 'Painel Inicial & Avisos Gerais', 'home', 'home');
+        }
+      }
+    }
+
+    function selectArchMenu(key, title, icon, type) {
+      currentArchMenu = key;
+
+      document.querySelectorAll('.arch-menu-btn').forEach(btn => {
+        btn.classList.remove('menu-active');
+      });
+
+      const activeBtn = document.getElementById('arch-menu-' + key);
+      if (activeBtn) {
+        activeBtn.classList.add('menu-active');
+      }
+
+      const searchBoxContainer = document.getElementById('archSearchBoxContainer');
+      const standardHeader = document.getElementById('archStandardHeader');
+      const searchInput = document.getElementById('archGlobalSearch');
+
+      if (type === 'rh-cip') {
+        // Na aba RH / T&D (CIP), ativa o ecossistema completo do CIP com sua navegação hierárquica própria
+        searchBoxContainer.classList.add('hidden');
+        standardHeader.classList.add('hidden');
+        renderCipSystemView();
+        return;
+      }
+
+      // Nos demais departamentos / chamados / painel inicial, exibe a barra global e o cabeçalho padrão
+      searchBoxContainer.classList.remove('hidden');
+      standardHeader.classList.remove('hidden');
+
+      document.getElementById('activeCategoryTitle').innerText = title;
+      document.getElementById('activeCategoryIcon').innerText = icon;
+
+      if (type === 'chamado-central') {
+        document.getElementById('activeCategorySubtitle').innerText = 'Orientação de Abertura Correta de Solicitações e Chamados GLPI';
+        searchInput.value = 'prazo bolsa estudos graduação';
+        renderChamadosCentralView('prazo bolsa estudos graduação');
+      } else if (type === 'dept') {
+        document.getElementById('activeCategorySubtitle').innerText = 'Conhecimento Compartilhado & Práticas da Equipe';
+        searchInput.value = '';
+        renderArchCards();
+      } else {
+        document.getElementById('activeCategorySubtitle').innerText = 'IPOG Arch. • Base Única do Conhecimento Corporativo';
+        searchInput.value = '';
+        renderArchCards();
+      }
+    }
+
+    /* ==========================================================================
+       4. RENDERIZAÇÃO E LÓGICA SISTÊMICA DO CIP DENTRO DA ABA RH / T&D
+       ========================================================================== */
+    function renderCipSystemView() {
+      selectedCipArea = "";
+      selectedCipMacro = "";
+      selectedCipCourse = "";
+      applyMacroTheme("direito");
+
+      const container = document.getElementById('archCardsContainer');
+      container.innerHTML = `
+        <!-- BLOCO PRINCIPAL: NAVEGAÇÃO HIERÁRQUICA SEQUENCIAL (1. ÁREA -> 2. NOME DO CURSO -> 3. PERGUNTA) -->
+        <section class="cip-search-hero">
+          <div class="hero-top-row">
+            <div>
+              <div class="cip-kicker">
+                <span class="material-icons">school</span>
+                <span>RH / T&D • Centro de Inteligência de Produto (CIP)</span>
+              </div>
+              <h2>Treinamento e Consulta Comercial</h2>
+            </div>
+
+            <button class="btn-insumos-base" id="btnOpenInsumos" type="button" title="Acessar materiais completos e insumos dos cursos">
+              <span class="material-icons">folder_open</span>
+              <span>Acessar Insumos Base</span>
+            </button>
+          </div>
+
+          <p class="hero-intro-text">
+            Avance etapa por etapa para direcionar o atendimento: <strong>1)</strong> Pesquise ou selecione a <strong>Área do Conhecimento</strong> para abrir os cursos, <strong>2)</strong> Pesquise ou selecione o <strong>Nome do Curso</strong> para habilitar o campo de consulta e <strong>3)</strong> Digite a <strong>dúvida ou objeção</strong>.
+          </p>
+
+          <!-- PASSO 1: PESQUISA E SELEÇÃO DAS 9 ÁREAS DO IPOG -->
+          <div class="step-card-highlight step-1-card">
+            <div class="step-label">
+              <span class="step-badge">Passo 1</span>
+              <span>Pesquise ou selecione a Área do Conhecimento (9 Áreas IPOG)</span>
+            </div>
+
+            <div class="area-search-row">
+              <span class="material-icons">category</span>
+              <input id="areaFilterInput" type="search" autocomplete="off" placeholder="Digite o nome da área e pressione Enter ou clique abaixo (ex.: Contabilidade, Psicologia, Tecnologia)..." aria-label="Pesquisar área do conhecimento">
+              <button class="btn-step-confirm" id="btnConfirmArea" type="button">Selecionar Área</button>
+            </div>
+
+            <div class="areas-grid" id="areasGrid">
+              <button type="button" class="area-btn no-content" data-area="Comunicação" data-macro="comunicacao" data-has-content="false">
+                <span>Comunicação</span>
+                <span class="area-status-tag empty">Sem conteúdo disponível</span>
+              </button>
+
+              <button type="button" class="area-btn has-content" data-area="Contabilidade" data-macro="gestao" data-has-content="true">
+                <span>Contabilidade</span>
+                <span class="area-status-tag ready">1 curso ativo</span>
+              </button>
+
+              <button type="button" class="area-btn no-content" data-area="Direito e Perícias Forenses" data-macro="direito" data-has-content="false">
+                <span>Direito e Perícias Forenses</span>
+                <span class="area-status-tag empty">Sem conteúdo disponível</span>
+              </button>
+
+              <button type="button" class="area-btn no-content" data-area="Engenharia e Arquitetura" data-macro="engenharia" data-has-content="false">
+                <span>Engenharia e Arquitetura</span>
+                <span class="area-status-tag empty">Sem conteúdo disponível</span>
+              </button>
+
+              <button type="button" class="area-btn no-content" data-area="Gestão e Negócios" data-macro="gestao" data-has-content="false">
+                <span>Gestão e Negócios</span>
+                <span class="area-status-tag empty">Sem conteúdo disponível</span>
+              </button>
+
+              <button type="button" class="area-btn no-content" data-area="Meio Ambiente" data-macro="engenharia" data-has-content="false">
+                <span>Meio Ambiente</span>
+                <span class="area-status-tag empty">Sem conteúdo disponível</span>
+              </button>
+
+              <button type="button" class="area-btn has-content" data-area="Psicologia" data-macro="saude" data-has-content="true">
+                <span>Psicologia</span>
+                <span class="area-status-tag ready">1 curso ativo</span>
+              </button>
+
+              <button type="button" class="area-btn no-content" data-area="Saúde" data-macro="saude" data-has-content="false">
+                <span>Saúde</span>
+                <span class="area-status-tag empty">Sem conteúdo disponível</span>
+              </button>
+
+              <button type="button" class="area-btn has-content" data-area="Tecnologia da Informação" data-macro="tecnologia" data-has-content="true">
+                <span>Tecnologia da Informação</span>
+                <span class="area-status-tag ready">1 curso ativo</span>
+              </button>
+            </div>
+
+            <!-- Mensagem exibida quando a área selecionada ainda não possui conteúdo -->
+            <div class="empty-area-banner" id="emptyAreaBanner">
+              <span class="material-icons">hourglass_empty</span>
+              <div>
+                <strong style="color:var(--text-main); display:block;" id="emptyAreaTitle">Sem conteúdo disponível</strong>
+                <span>Esta área ainda não possui matrizes e argumentos comerciais publicados no CIP. Selecione <strong>Contabilidade</strong>, <strong>Psicologia</strong> ou <strong>Tecnologia da Informação</strong> para avançar ao Passo 2.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASSO 2: BUSCA E SELEÇÃO DO NOME DO CURSO -->
+          <div class="step-card-highlight step-2-card" id="courseStepContainer">
+            <div class="step-label">
+              <span class="step-badge">Passo 2</span>
+              <span>Pesquise ou selecione o Nome do Curso em <strong id="selectedAreaLabel"></strong></span>
+            </div>
+
+            <div class="course-search-box">
+              <span class="material-icons">menu_book</span>
+              <input id="courseFilterInput" type="search" autocomplete="off" placeholder="Digite o nome do curso e pressione Enter ou clique no card abaixo..." aria-label="Pesquisar nome do curso">
+              <button class="btn-course-confirm" id="btnConfirmCourse" type="button">Selecionar Curso</button>
+            </div>
+
+            <div class="course-cards-list" id="courseCardsList"></div>
+          </div>
+
+          <!-- PASSO 3: CAMPO EXCLUSIVO PARA A PERGUNTA -->
+          <div class="step-card-highlight step-3-card" id="questionStepContainer">
+            <div class="step-label">
+              <span class="step-badge">Passo 3</span>
+              <span>Faça a pergunta ou digite a objeção do candidato</span>
+            </div>
+
+            <div class="active-context-pill" id="activeContextPill">
+              <span class="material-icons" style="font-size:17px;">verified</span>
+              <span id="activeContextText"></span>
+            </div>
+
+            <div class="search-bar-wrapper" role="search">
+              <span class="material-icons">search</span>
+              <input id="cipInput" type="search" autocomplete="off" placeholder="" aria-label="Pesquisar argumento comercial do curso">
+              <button class="btn-search-submit" id="btnSearch" type="button">Buscar Resposta</button>
+            </div>
+
+            <div class="quick-suggestions-box" id="quickSuggestionsBox"></div>
+
+            <div class="guide-note">
+              <span class="material-icons">info</span>
+              <span>A busca ocorre exclusivamente dentro da base do curso selecionado acima. Dúvidas inéditas são encaminhadas automaticamente para a Equipe de Produtos (prazo de 24h úteis para tratativa).</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD DE RESPOSTA MEDIADA -->
+        <section class="result-card" id="resultCard" aria-live="polite">
+          <div class="result-header">
+            <span class="result-badge" id="resultBadge">
+              <span class="material-icons">verified</span>
+              <span id="resultBadgeText">Argumento Encontrado</span>
+            </span>
+            <button class="btn-copy" id="btnCopy" type="button">
+              <span class="material-icons">content_copy</span>
+              <span>Copiar Texto</span>
+            </button>
+          </div>
+          <h3 class="result-title" id="resultTitle"></h3>
+          <div class="result-speech" id="resultSpeech"></div>
+          <div class="result-footer">
+            <span id="resultSource"></span>
+            <span>Central de Inteligência de Produto (CIP)</span>
+          </div>
+        </section>
+
+        <!-- GRID INFERIOR: RANKING TOP 3 NEUTRO | ÚLTIMAS ATUALIZAÇÕES DO CIP -->
+        <section class="dashboard-grid">
+          
+          <!-- Coluna Esquerda: Ranking Top 3 Neutro -->
+          <div class="info-panel">
+            <div class="panel-header neutral-header">
+              <span class="material-icons">trending_up</span>
+              <h3>Ranking de Temas Mais Procurados por Curso (Top 3)</h3>
+            </div>
+
+            <div class="course-tabs" role="tablist" aria-label="Selecionar curso para ver Top 3">
+              <button type="button" class="course-tab-btn active" data-course-tab="rank-contabilidade">Contabilidade Tributária</button>
+              <button type="button" class="course-tab-btn" data-course-tab="rank-aba">ABA e Neurodivergências</button>
+              <button type="button" class="course-tab-btn" data-course-tab="rank-dados">Ciência de Dados</button>
+            </div>
+
+            <!-- Top 3: Contabilidade -->
+            <div class="ranking-group active" id="rank-contabilidade">
+              <span class="ranking-course-subtitle">Contabilidade › MBA em Contabilidade Tributária e Inteligência Fiscal</span>
+              <ul class="ranking-list">
+                <li class="ranking-item" data-area="Contabilidade" data-macro="gestao" data-course="MBA em Contabilidade Tributária e Inteligência Fiscal" data-q="Qual certificado eu recebo ao final? Existe mesmo uma Dupla Certificação?">
+                  <span class="rank-num">1</span>
+                  <span class="rank-text">Como funciona a Dupla Certificação (MBA + Extensão em Reforma Tributária)?</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+                <li class="ranking-item" data-area="Contabilidade" data-macro="gestao" data-course="MBA em Contabilidade Tributária e Inteligência Fiscal" data-q="Sou advogado e o curso tem Contabilidade no nome. Ele não é focado demais em cálculos?">
+                  <span class="rank-num">2</span>
+                  <span class="rank-text">Sou advogado(a) e o curso tem "Contabilidade" no nome: serve para mim?</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+                <li class="ranking-item" data-area="Contabilidade" data-macro="gestao" data-course="MBA em Contabilidade Tributária e Inteligência Fiscal" data-q="A transição da Reforma Tributária vai até 2033. Por que fazer o MBA agora e não esperar?">
+                  <span class="rank-num">3</span>
+                  <span class="rank-text">A transição vai até 2033: por que fazer agora e não esperar as regras estabilizarem?</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Top 3: Psicologia / ABA -->
+            <div class="ranking-group" id="rank-aba">
+              <span class="ranking-course-subtitle">Psicologia › Pós-Graduação em ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica</span>
+              <ul class="ranking-list">
+                <li class="ranking-item" data-area="Psicologia" data-macro="saude" data-course="ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica" data-q="É preciso ter graduação concluída para fazer o curso?">
+                  <span class="rank-num">1</span>
+                  <span class="rank-text">Precisa ter graduação concluída? (Acompanhante Terapêutico / Estudante)</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+                <li class="ranking-item" data-area="Psicologia" data-macro="saude" data-course="ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica" data-q="Não sou psicólogo, sou fonoaudiólogo ou pedagogo. Esse curso serve para mim?">
+                  <span class="rank-num">2</span>
+                  <span class="rank-text">Não sou psicólogo (Fonoaudiólogo, Pedagogo, TO, Médico): serve para mim?</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+                <li class="ranking-item" data-area="Psicologia" data-macro="saude" data-course="ABA e Neurodivergências — Práticas de Intervenção e Supervisão Clínica" data-q="Qual certificado eu recebo ao final do curso? Tem validade MEC e CABA-BR?">
+                  <span class="rank-num">3</span>
+                  <span class="rank-text">Qual certificado recebo ao final? (Validade MEC e alinhamento CABA-BR)</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Top 3: Tecnologia da Informação / Ciência de Dados -->
+            <div class="ranking-group" id="rank-dados">
+              <span class="ranking-course-subtitle">Tecnologia da Informação › Pós-Graduação em Ciência de Dados</span>
+              <ul class="ranking-list">
+                <li class="ranking-item" data-area="Tecnologia da Informação" data-macro="tecnologia" data-course="Pós-Graduação em Ciência de Dados" data-q="Não sou da área de TI e nunca programei na vida. Vou conseguir acompanhar o curso?">
+                  <span class="rank-num">1</span>
+                  <span class="rank-text">Não sou de TI e nunca programei em Python: consigo acompanhar do zero?</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+                <li class="ranking-item" data-area="Tecnologia da Informação" data-macro="tecnologia" data-course="Pós-Graduação em Ciência de Dados" data-q="Já fiz vários cursos livres de Python e Power BI na internet. O que essa pós entrega de avançado?">
+                  <span class="rank-num">2</span>
+                  <span class="rank-text">Já fiz cursos livres de Python e Power BI: o que o Bootcamp e a Mentoria entregam?</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+                <li class="ranking-item" data-area="Tecnologia da Informação" data-macro="tecnologia" data-course="Pós-Graduação em Ciência de Dados" data-q="O curso aborda Inteligência Artificial moderna, Deep Learning e dados não estruturados?">
+                  <span class="rank-num">3</span>
+                  <span class="rank-text">O curso ensina Deep Learning (texto, imagem, áudio) e Séries Temporais (LSTM)?</span>
+                  <span class="material-icons rank-arrow">north_east</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Últimas Atualizações do CIP -->
+          <div class="info-panel">
+            <div class="panel-header">
+              <span class="material-icons">update</span>
+              <h3>Últimas Atualizações do CIP</h3>
+            </div>
+            <p class="updates-intro">
+              Cursos com Guia de Inteligência de Produto, CIPcast, Videoaulas em Microlearning e Projeto Pedagógico ativos:
+            </p>
+            <ul class="updates-list">
+              <li class="update-course-item gestao">
+                <span class="material-icons">account_balance</span>
+                <div>
+                  <strong>Contabilidade › MBA em Contabilidade Tributária e Inteligência Fiscal</strong>
+                  <span>Dupla Certificação (Reforma Tributária), IA Fiscal e Recuperação de Créditos</span>
+                </div>
+              </li>
+              <li class="update-course-item saude">
+                <span class="material-icons">psychology</span>
+                <div>
+                  <strong>Psicologia › Pós-Graduação em ABA e Neurodivergências</strong>
+                  <span>Práticas de Intervenção e Supervisão Clínica • Padrão CABA-BR e Collect ABA</span>
+                </div>
+              </li>
+              <li class="update-course-item tecnologia">
+                <span class="material-icons">terminal</span>
+                <div>
+                  <strong>Tecnologia da Informação › Pós-Graduação em Ciência de Dados</strong>
+                  <span>Python do zero, Bootcamp (Mód. 6), Deep Learning, LSTM e Projeto Mentorado</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </section>
+
+        <!-- SEÇÃO DO FORMULÁRIO DE AVALIAÇÃO (MICROSOFT FORMS) -->
+        <section class="evaluation-panel" aria-label="Formulário de Avaliação">
+          <div class="panel-header">
+            <span class="material-icons">rate_review</span>
+            <h3>Formulário de Avaliação do CIP</h3>
+          </div>
+          <p class="evaluation-desc">
+            Avalie a clareza das respostas comerciais e envie sugestões de melhoria para a equipe de Produtos:
+          </p>
+          <div class="iframe-container">
+            <iframe width="640px" height="480px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=NupQyzuNQ0mqgdDqL9zkHFX26bSdQXtAjCCeTfcQNH9URTFHQ0tQQUkwUDJaMlRGQTdQUFZYM0xJUi4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen></iframe>
+          </div>
+        </section>
+      `;
+
+      bindCipSystemEvents();
+    }
+
+    function bindCipSystemEvents() {
+      const areaFilterInput = document.getElementById("areaFilterInput");
+      const btnConfirmArea = document.getElementById("btnConfirmArea");
+      const areaButtons = document.querySelectorAll(".area-btn");
+      const emptyAreaBanner = document.getElementById("emptyAreaBanner");
+      const emptyAreaTitle = document.getElementById("emptyAreaTitle");
+
+      const courseStepContainer = document.getElementById("courseStepContainer");
+      const selectedAreaLabel = document.getElementById("selectedAreaLabel");
+      const courseFilterInput = document.getElementById("courseFilterInput");
+      const btnConfirmCourse = document.getElementById("btnConfirmCourse");
+      const courseCardsList = document.getElementById("courseCardsList");
+
+      const questionStepContainer = document.getElementById("questionStepContainer");
+      const activeContextText = document.getElementById("activeContextText");
+      const quickSuggestionsBox = document.getElementById("quickSuggestionsBox");
+
+      const cipInput = document.getElementById("cipInput");
+      const btnSearch = document.getElementById("btnSearch");
+      const resultCard = document.getElementById("resultCard");
+      const resultBadge = document.getElementById("resultBadge");
+      const resultBadgeText = document.getElementById("resultBadgeText");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultSpeech = document.getElementById("resultSpeech");
+      const resultSource = document.getElementById("resultSource");
+      const btnCopy = document.getElementById("btnCopy");
+
+      function syncRankingTabWithContext(areaName) {
+        const mapAreaToTab = {
+          "Contabilidade": "rank-contabilidade",
+          "Psicologia": "rank-aba",
+          "Tecnologia da Informação": "rank-dados"
+        };
+        const targetTabId = mapAreaToTab[areaName];
+        if (!targetTabId) return;
+
+        document.querySelectorAll(".course-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".ranking-group").forEach(g => g.classList.remove("active"));
+        const btn = document.querySelector(`.course-tab-btn[data-course-tab="${targetTabId}"]`);
+        const grp = document.getElementById(targetTabId);
+        if (btn) btn.classList.add("active");
+        if (grp) grp.classList.add("active");
+      }
+
+      function selectAreaAndOpenStep2(btnElement) {
+        if (!btnElement) return;
+        areaButtons.forEach(b => b.classList.remove("active"));
+        btnElement.classList.add("active");
+
+        const areaName = btnElement.dataset.area;
+        const macroKey = btnElement.dataset.macro;
+        const hasContent = btnElement.dataset.hasContent === "true";
+
+        selectedCipArea = areaName;
+        selectedCipMacro = macroKey;
+        selectedCipCourse = "";
+        areaFilterInput.value = areaName;
+        applyMacroTheme(macroKey);
+
+        cipInput.value = "";
+        quickSuggestionsBox.innerHTML = "";
+        questionStepContainer.classList.remove("visible");
+        resultCard.classList.remove("visible");
+
+        if (!hasContent) {
+          courseStepContainer.classList.remove("visible");
+          emptyAreaTitle.textContent = `${areaName} — Sem conteúdo disponível`;
+          emptyAreaBanner.classList.add("visible");
+          return;
+        }
+
+        emptyAreaBanner.classList.remove("visible");
+        selectedAreaLabel.textContent = areaName;
+        courseFilterInput.value = "";
+        renderCoursesForArea(areaName, "");
+        courseStepContainer.classList.add("visible");
+        syncRankingTabWithContext(areaName);
+        courseFilterInput.focus();
+      }
+
+      areaFilterInput.addEventListener("input", () => {
+        const norm = normalizeStr(areaFilterInput.value);
+        areaButtons.forEach(btn => {
+          const areaNorm = normalizeStr(btn.dataset.area);
+          btn.style.display = (!norm || areaNorm.includes(norm)) ? "flex" : "none";
+        });
+      });
+
+      function confirmAreaFromInput() {
+        const norm = normalizeStr(areaFilterInput.value);
+        if (!norm) {
+          areaFilterInput.focus();
+          return;
+        }
+        const matchedBtn = Array.from(areaButtons).find(btn => normalizeStr(btn.dataset.area).includes(norm));
+        if (matchedBtn) {
+          areaButtons.forEach(b => b.style.display = "flex");
+          selectAreaAndOpenStep2(matchedBtn);
+        } else {
+          showToast("Área não encontrada", "Selecione uma das 9 áreas do conhecimento do IPOG.", true);
+        }
+      }
+
+      btnConfirmArea.addEventListener("click", confirmAreaFromInput);
+      areaFilterInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          confirmAreaFromInput();
+        }
+      });
+
+      areaButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          areaButtons.forEach(b => b.style.display = "flex");
+          selectAreaAndOpenStep2(btn);
+        });
+      });
+
+      function renderCoursesForArea(areaName, filterText = "") {
+        const list = coursesByArea[areaName] || [];
+        const normFilter = normalizeStr(filterText);
+        courseCardsList.innerHTML = "";
+
+        const filtered = list.filter(c => normalizeStr(c.name).includes(normFilter));
+
+        if (filtered.length === 0) {
+          courseCardsList.innerHTML = `<div style="padding:12px; font-size:15px; color:var(--ipog-gray); background:#FFFFFF; border-radius:8px; border:1px solid var(--border-light);">Nenhum curso encontrado com esse nome nesta área.</div>`;
+          return;
+        }
+
+        filtered.forEach(course => {
+          const isSelected = selectedCipCourse === course.name;
+          const card = document.createElement("div");
+          card.className = "course-select-card";
+          card.innerHTML = `
+            <div class="course-select-info">
+              <strong>${course.name}</strong>
+              <span>${course.meta}</span>
+            </div>
+            <div class="course-select-action">
+              <span>${isSelected ? "Curso Ativo" : "Selecionar Curso"}</span>
+              <span class="material-icons" style="font-size:19px;">${isSelected ? "check_circle" : "arrow_forward"}</span>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            selectCourseAndOpenStep3(course);
+          });
+          courseCardsList.appendChild(card);
+        });
+      }
+
+      function renderCourseSpecificSuggestions(courseObj) {
+        quickSuggestionsBox.innerHTML = "";
+        const questions = (courseObj && courseObj.sampleQuestions) ? courseObj.sampleQuestions : [];
+        if (questions.length === 0) return;
+
+        const label = document.createElement("span");
+        label.className = "quick-suggestions-label";
+        label.textContent = "Sugestões para este curso:";
+        quickSuggestionsBox.appendChild(label);
+
+        questions.forEach(qText => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "quick-suggestion-chip";
+          chip.textContent = qText;
+          chip.addEventListener("click", () => {
+            cipInput.value = qText;
+            runSearch(qText);
+          });
+          quickSuggestionsBox.appendChild(chip);
+        });
+      }
+
+      function selectCourseAndOpenStep3(course) {
+        selectedCipCourse = course.name;
+        selectedCipMacro = course.macro;
+        courseFilterInput.value = course.name;
+        applyMacroTheme(selectedCipMacro);
+        renderCoursesForArea(selectedCipArea, "");
+
+        cipInput.value = "";
+        resultCard.classList.remove("visible");
+
+        questionStepContainer.classList.add("visible");
+        activeContextText.textContent = `${selectedCipArea} › ${selectedCipCourse}`;
+        cipInput.placeholder = course.samplePlaceholder || `Digite a dúvida ou objeção sobre "${selectedCipCourse}"...`;
+        renderCourseSpecificSuggestions(course);
+        cipInput.focus();
+      }
+
+      courseFilterInput.addEventListener("input", () => {
+        renderCoursesForArea(selectedCipArea, courseFilterInput.value);
+      });
+
+      function confirmCourseFromInput() {
+        const list = coursesByArea[selectedCipArea] || [];
+        const norm = normalizeStr(courseFilterInput.value);
+        const matchedCourse = list.find(c => !norm || normalizeStr(c.name).includes(norm));
+        if (matchedCourse) {
+          selectCourseAndOpenStep3(matchedCourse);
+        } else {
+          showToast("Curso não encontrado", "Nenhum curso correspondente encontrado nesta área.", true);
+        }
+      }
+
+      btnConfirmCourse.addEventListener("click", confirmCourseFromInput);
+      courseFilterInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          confirmCourseFromInput();
+        }
+      });
+
+      function runSearch(rawQuery) {
+        const query = (rawQuery || "").trim();
+        if (!query) {
+          cipInput.focus();
+          return;
+        }
+
+        const normQ = normalizeStr(query);
+
+        let bestMatch = null;
+        let maxScore = 0;
+
+        cipKnowledgeBase
+          .filter(item => item.area === selectedCipArea && item.course === selectedCipCourse)
+          .forEach(item => {
+            let score = 0;
+            item.keywords.forEach(kw => {
+              if (normQ.includes(normalizeStr(kw))) {
+                score += kw.length > 5 ? 3 : 2;
+              }
+            });
+            if (score > maxScore) {
+              maxScore = score;
+              bestMatch = item;
+            }
+          });
+
+        resultCard.classList.add("visible");
+
+        if (bestMatch && maxScore > 0) {
+          resultCard.classList.remove("not-found", "already-sent");
+          resultBadge.classList.remove("warn", "duplicate");
+          resultBadge.querySelector(".material-icons").textContent = "verified";
+          resultBadgeText.textContent = `${bestMatch.area} › ${bestMatch.category}`;
+          resultTitle.textContent = bestMatch.title;
+          resultSpeech.innerHTML = bestMatch.speech;
+          resultSource.textContent = bestMatch.source;
+          btnCopy.style.display = "inline-flex";
+          resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+
+        if (isQuestionRepeated(normQ, selectedCipArea, selectedCipCourse)) {
+          const alertMsg = "Pergunta já enviada para tratativa. Consulte posteriormente.";
+          showToast("Solicitação Repetida", alertMsg, true);
+
+          resultCard.classList.remove("not-found");
+          resultCard.classList.add("already-sent");
+          resultBadge.classList.remove("warn");
+          resultBadge.classList.add("duplicate");
+          resultBadge.querySelector(".material-icons").textContent = "notification_important";
+          resultBadgeText.textContent = `Alerta de Solicitação Repetida • ${selectedCipArea}`;
+          resultTitle.textContent = alertMsg;
+          resultSpeech.innerHTML = `
+            <p><strong>Aviso ao Consultor:</strong> Esta dúvida sobre <strong>${selectedCipCourse}</strong> já foi registrada anteriormente e encontra-se em análise pela equipe de Produtos (prazo de 24h úteis para tratativa).</p>
+            <p style="margin-top:8px;">Não é necessário reenviar a mesma solicitação. Consulte novamente posteriormente para utilizar o argumento publicado.</p>
+          `;
+          resultSource.textContent = `Contexto: ${selectedCipArea} › ${selectedCipCourse}`;
+          btnCopy.style.display = "none";
+          resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+
+        sentForTreatmentRegistry.push({
+          area: selectedCipArea,
+          course: selectedCipCourse,
+          normalizedText: normQ,
+          keywords: normQ.length >= 6 ? [normQ] : []
+        });
+
+        resultCard.classList.remove("already-sent");
+        resultCard.classList.add("not-found");
+        resultBadge.classList.remove("duplicate");
+        resultBadge.classList.add("warn");
+        resultBadge.querySelector(".material-icons").textContent = "send";
+        resultBadgeText.textContent = `Enviado para Tratativa • ${selectedCipArea}`;
+        resultTitle.textContent = `Dúvida enviada para tratativa em "${selectedCipCourse}"`;
+        resultSpeech.innerHTML = `
+          <p>Não encontramos um argumento pronto para <em>"${query}"</em> na base de <strong>${selectedCipCourse}</strong>.</p>
+          <p style="margin-top:8px;">Sua dúvida foi armazenada e encaminhada para a Equipe de Produtos (<strong>prazo de 24h úteis para tratativa</strong>). Consulte posteriormente nesta mesma área e curso.</p>
+        `;
+        resultSource.textContent = `Registrado em: ${selectedCipArea} › ${selectedCipCourse}`;
+        btnCopy.style.display = "none";
+        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      btnSearch.addEventListener("click", () => runSearch(cipInput.value));
+      cipInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runSearch(cipInput.value);
+        }
+      });
+
+      document.querySelectorAll(".course-tab-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".course-tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".ranking-group").forEach(g => g.classList.remove("active"));
+          this.classList.add("active");
+          const targetId = this.dataset.courseTab;
+          const targetGroup = document.getElementById(targetId);
+          if (targetGroup) targetGroup.classList.add("active");
+        });
+      });
+
+      document.querySelectorAll(".ranking-item").forEach(el => {
+        el.addEventListener("click", function () {
+          const area = this.dataset.area;
+          const macro = this.dataset.macro;
+          const courseName = this.dataset.course;
+          const q = this.dataset.q;
+
+          const areaBtn = Array.from(areaButtons).find(b => b.dataset.area === area);
+          if (areaBtn) {
+            selectAreaAndOpenStep2(areaBtn);
+          }
+
+          const courseObj = (coursesByArea[area] || []).find(c => c.name === courseName) || {
+            name: courseName,
+            macro: macro,
+            meta: "",
+            sampleQuestions: []
+          };
+          selectCourseAndOpenStep3(courseObj);
+
+          cipInput.value = q;
+          runSearch(q);
+        });
+      });
+
+      btnCopy.addEventListener("click", () => {
+        const cleanText = resultSpeech.innerText.replace("Argumento do Consultor:\n", "").trim();
+        copyContentText(cleanText);
+      });
+
+      const insumosModal = document.getElementById("insumosModal");
+      document.getElementById("btnOpenInsumos").addEventListener("click", () => insumosModal.showModal());
+      document.getElementById("btnCloseInsumos").addEventListener("click", () => insumosModal.close());
+    }
+
+    /* ==========================================================================
+       5. VISÕES PADRÃO DOS DEPARTAMENTOS & CHAMADOS INSTITUCIONAIS (IPOG ARCH.)
+       ========================================================================== */
+    function renderChamadosCentralView(query = 'prazo bolsa estudos graduação') {
+      const container = document.getElementById('archCardsContainer');
+      document.getElementById('activeItemCount').innerText = 'Orientação de Abertura Dupla Identificada';
+
+      container.innerHTML = `
+        <!-- BANNER DE ORIENTAÇÃO DA BUSCA -->
+        <div class="bg-amber-50 border border-amber-300 rounded-xl p-6 space-y-2">
+          <div class="flex items-center space-x-2 text-amber-900 font-bold text-lg">
+            <span class="material-icons text-amber-700" style="font-size: 24px;">lightbulb</span>
+            <span>Resultado da busca: "${query}"</span>
+          </div>
+          <p class="text-[16px] text-amber-950 leading-relaxed">
+            Para solucionar esta solicitação por completo, identificamos que é necessário abrir <b>2 chamados simultâneos</b> nos departamentos responsáveis indicados abaixo:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- CHAMADO 1: RH / T&D -->
+          <div class="bg-white border-2 border-[#8A212E]/40 rounded-xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-gray-200 pb-3 flex-wrap gap-2">
+                <span class="bg-[#8A212E]/10 text-[#8A212E] font-bold px-3 py-1 rounded text-sm flex items-center space-x-1.5">
+                  <span class="material-icons">groups</span>
+                  <span>CHAMADO 1: RH / T&D</span>
+                </span>
+                <span class="text-sm text-[#7F7F7F] font-semibold">Fila: RH > Benefícios / Bolsas</span>
+              </div>
+
+              <h3 class="font-bold text-lg text-ipog-blueDark">Validação de Elegibilidade do Benefício de Bolsa</h3>
+              <p class="text-[15.5px] text-gray-700 leading-relaxed">
+                Este chamado destina-se à verificação dos critérios de convênio, enquadramento do colaborador e liberação do percentual de desconto.
+              </p>
+
+              <!-- MODELO PRÉ-DEFINIDO RH -->
+              <div class="space-y-1.5">
+                <span class="font-display text-sm font-bold text-[#525866] uppercase tracking-wider block">Modelo de texto para copiar e colar:</span>
+                <div class="bg-[#F8F9FB] p-4 rounded-lg border border-gray-200 text-[15px] font-mono text-gray-800 whitespace-pre-line leading-relaxed">
+[SOLICITAÇÃO DE VERIFICAÇÃO DE BOLSA DE ESTUDOS]
+
+1. Nome do Colaborador: [Inserir Nome Completo]
+2. Departamento / Unidade: [Inserir Seu Setor]
+3. Dúvida / Solicitação: Análise de prazo e renovação do percentual de bolsa corporativa para o curso de Graduação.
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-gray-200 flex items-center space-x-2.5">
+              <button onclick="copyContentText('[SOLICITAÇÃO DE VERIFICAÇÃO DE BOLSA DE ESTUDOS]\\n\\n1. Nome do Colaborador: [Inserir Nome Completo]\\n2. Departamento / Unidade: [Inserir Seu Setor]\\n3. Dúvida / Solicitação: Análise de prazo e renovação do percentual de bolsa corporativa para o curso de Graduação.')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-ipog-blueDark font-bold py-2.5 px-4 rounded-lg text-[15px] transition flex items-center justify-center space-x-1.5 border border-gray-300">
+                <span class="material-icons">content_copy</span>
+                <span>Copiar Texto RH</span>
+              </button>
+
+              <a href="#" onclick="alert('Redirecionando para a fila do RH no sistema de chamados GLPI...'); return false;" class="bg-[#8A212E] hover:brightness-95 text-white font-bold p-2.5 rounded-lg transition flex items-center justify-center shadow-xs" title="Abrir chamado diretamente no RH">
+                <span class="material-icons">open_in_new</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- CHAMADO 2: ACADÊMICO - GRADUAÇÃO -->
+          <div class="bg-white border-2 border-ipog-blue/40 rounded-xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-gray-200 pb-3 flex-wrap gap-2">
+                <span class="bg-blue-100 text-ipog-blue font-bold px-3 py-1 rounded text-sm flex items-center space-x-1.5">
+                  <span class="material-icons">school</span>
+                  <span>CHAMADO 2: Acadêmico - Graduação</span>
+                </span>
+                <span class="text-sm text-[#7F7F7F] font-semibold">Fila: Acadêmico > Financeiro & Matrícula</span>
+              </div>
+
+              <h3 class="font-bold text-lg text-ipog-blueDark">Dúvidas Referentes a Pagamento e Questões Acadêmicas</h3>
+              <p class="text-[15.5px] text-gray-700 leading-relaxed">
+                Este chamado destina-se a dúvidas referentes a boletos, parcelamento, datas de vencimento, lançamento de desconto e questões acadêmicas diversas.
+              </p>
+
+              <!-- MODELO PRÉ-DEFINIDO GRADUAÇÃO -->
+              <div class="space-y-1.5">
+                <span class="font-display text-sm font-bold text-[#525866] uppercase tracking-wider block">Modelo de texto para copiar e colar:</span>
+                <div class="bg-[#F8F9FB] p-4 rounded-lg border border-gray-200 text-[15px] font-mono text-gray-800 whitespace-pre-line leading-relaxed">
+[SOLICITAÇÃO ACADÊMICA E PAGAMENTO - GRADUAÇÃO]
+
+1. Nome do Aluno / RA: [Inserir Nome / Registro Acadêmico]
+2. Curso / Turma: [Nome do Curso de Graduação]
+3. Dúvida / Solicitação: Ajuste no boleto referente ao prazo de bolsa e confirmação de rematrícula.
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-gray-200 flex items-center space-x-2.5">
+              <button onclick="copyContentText('[SOLICITAÇÃO ACADÊMICA E PAGAMENTO - GRADUAÇÃO]\\n\\n1. Nome do Aluno / RA: [Inserir Nome / Registro Acadêmico]\\n2. Curso / Turma: [Nome do Curso de Graduação]\\n3. Dúvida / Solicitação: Ajuste no boleto referente ao prazo de bolsa e confirmação de rematrícula.')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-ipog-blueDark font-bold py-2.5 px-4 rounded-lg text-[15px] transition flex items-center justify-center space-x-1.5 border border-gray-300">
+                <span class="material-icons">content_copy</span>
+                <span>Copiar Texto Acadêmico</span>
+              </button>
+
+              <a href="#" onclick="alert('Redirecionando para a fila do Acadêmico - Graduação no sistema GLPI...'); return false;" class="bg-ipog-blueDark hover:bg-ipog-blue text-white font-bold p-2.5 rounded-lg transition flex items-center justify-center shadow-xs" title="Abrir chamado diretamente no Acadêmico - Graduação">
+                <span class="material-icons">open_in_new</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function renderArchCards(searchQuery = '') {
+      if (currentArchMenu === 'dept-rh') {
+        renderCipSystemView();
+        return;
+      }
+
+      if (currentArchMenu === 'chamados-main') {
+        renderChamadosCentralView(searchQuery || 'prazo bolsa estudos graduação');
+        return;
+      }
+
+      const container = document.getElementById('archCardsContainer');
+      container.innerHTML = '';
+
+      let items = [];
+
+      if (searchQuery.trim() !== '') {
+        const query = searchQuery.toLowerCase();
+        items = archData.filter(item => 
+          item.title.toLowerCase().includes(query) ||
+          item.summary.toLowerCase().includes(query) ||
+          item.content.toLowerCase().includes(query) ||
+          item.tags.some(t => t.toLowerCase().includes(query))
+        );
+      } else if (currentArchMenu === 'home') {
+        items = archData;
+      } else {
+        items = archData.filter(item => item.deptKey === currentArchMenu);
+      }
+
+      document.getElementById('activeItemCount').innerText = items.length + ' ativo(s) encontrado(s)';
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-gray-200 rounded-xl p-10 text-center space-y-3">
+            <span class="material-icons text-5xl text-gray-300">search_off</span>
+            <h3 class="font-bold text-gray-800 text-lg">Nenhum ativo localizado nesta busca</h3>
+            <p class="text-[16px] text-gray-600 max-w-lg mx-auto">
+              Sua pesquisa foi registrada no painel de melhorias contínuas do IPOG Arch. (Zero Results Log) para curadoria da equipe.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "bg-white border border-gray-200 rounded-xl p-6 shadow-xs hover:shadow-md transition space-y-3.5 border-l-4 border-l-ipog-blue";
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center space-x-2.5">
+                <span class="bg-gray-100 text-gray-800 font-bold px-2.5 py-1 rounded text-sm flex items-center space-x-1.5 border border-gray-200">
+                  <span class="material-icons" style="font-size: 17px;">${item.icon}</span>
+                  <span>${item.deptName}</span>
+                </span>
+                <span class="font-display text-sm font-bold text-[#8A212E] uppercase tracking-wider">Conhecimento / Prática</span>
+              </div>
+              <h3 class="font-extrabold text-lg text-ipog-blueDark leading-snug">${item.title}</h3>
+            </div>
+          </div>
+
+          <p class="text-[16px] text-gray-700 font-medium">${item.summary}</p>
+
+          <div class="bg-[#F8F9FB] p-4 rounded-lg border border-gray-200 text-[15.5px] font-mono text-gray-800 whitespace-pre-line leading-relaxed">
+            ${item.content}
+          </div>
+
+          <div class="pt-2 flex items-center justify-between flex-wrap gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags.map(t => `<span class="bg-blue-50 text-ipog-blue text-sm px-2.5 py-0.5 rounded font-medium">${t}</span>`).join('')}
+            </div>
+            <button onclick="copyContentText('${item.content.replace(/'/g, "\\'")}')" class="w-full sm:w-auto bg-[#8A212E] hover:brightness-95 text-white font-bold px-4 py-2 rounded-lg text-[15px] transition flex items-center justify-center space-x-1.5">
+              <span class="material-icons">content_copy</span>
+              <span>Copiar Texto de Apoio</span>
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function handleArchSearch(event) {
+      const query = event.target.value;
+      if (query.trim() !== '') {
+        if (currentArchMenu === 'chamados-main' || query.toLowerCase().includes('bolsa') || query.toLowerCase().includes('prazo')) {
+          renderChamadosCentralView(query);
+        } else {
+          renderArchCards(query);
+        }
+      } else {
+        if (currentArchMenu === 'chamados-main') {
+          renderChamadosCentralView('prazo bolsa estudos graduação');
+        } else {
+          renderArchCards();
+        }
+      }
+    }
+
+    function copyContentText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Texto copiado com sucesso!", "Pronto para colar no atendimento ou sistema.", false);
+      }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast("Texto copiado com sucesso!", "Pronto para colar no atendimento ou sistema.", false);
+      });
+    }
+
+    function showToast(title, subtitle = "", isWarning = false) {
+      const toast = document.getElementById('copyToast');
+      const toastIcon = document.getElementById('toastIcon');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastSubtitle = document.getElementById('toastSubtitle');
+
+      toastTitle.textContent = title;
+      toastSubtitle.textContent = subtitle;
+
+      if (isWarning) {
+        toast.classList.remove('bg-[#8A212E]');
+        toast.classList.add('bg-amber-700', 'border-l-4', 'border-amber-200');
+        toastIcon.textContent = 'warning_amber';
+      } else {
+        toast.classList.remove('bg-amber-700', 'border-l-4', 'border-amber-200');
+        toast.classList.add('bg-[#8A212E]');
+        toastIcon.textContent = 'check_circle';
+      }
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
